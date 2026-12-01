@@ -13,230 +13,127 @@
   <link rel="stylesheet" href="css/page.css">
   
   <style>
-    /* ═══════════════════════════════════════════════
-       REFINED BRAND COLORS
-       ═══════════════════════════════════════════════ */
     :root {
-      --ps-orange: #E67E22;   
-      --ps-blue: #34495E;     
-      --ps-slate: #7F8C8D;    
-      --ps-light-grey: #BDC3C7;
-      --ps-bg: #FAFAFA;       
-      --ps-text: #2C3E50;     
-      --ps-white: #FFFFFF;
-      --ps-border: rgba(52, 73, 94, 0.08);
+      --ps-orange: #E67E22;
+      --ps-blue: #34495E;
+      --ct-navy: #0A1428;
+      --ct-mid: #1E3461;
+      --ct-pale: #D9E1EB;
+      --ct-sheet: #DCE3EC;
+      --ct-soft: #D3DCEA;
+      --ct-nav-h: var(--ps-nav-h, 68px);
+      --ct-pad: clamp(1.4rem, 5vw, 5.5rem);
+      --ct-ease: cubic-bezier(.22,.7,.2,1);
     }
 
-    /* ── Base Styles ── */
-    .ct-body {
-      background-color: var(--ps-bg);
-      color: var(--ps-text);
-      overflow-x: hidden;
+    .ct-body { margin: 0; padding-left: 0; padding-right: 0; background: var(--ct-navy); color: var(--ct-navy); overflow-x: hidden; }
+    .ct-main, .ct-main *, .ct-main *::before, .ct-main *::after { box-sizing: border-box; }
+    .ct-main h1, .ct-main h2, .ct-main p { margin: 0; }
+    .ct-main { font-family: 'Inter', sans-serif; }
+
+    /* Hero */
+    .ct-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); min-height: 88vh; background: var(--ct-navy); }
+    .ct-hero__text { display: flex; flex-direction: column; justify-content: center; padding: calc(var(--ct-nav-h) + 2.5rem) var(--ct-pad) 3.5rem; }
+    .ct-hero__copy { max-width: 42rem; }
+    .ct-main .ct-eyebrow { display: block; margin-bottom: 1.1rem; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ps-orange); }
+    .ct-main .ct-title { margin-bottom: 1.6rem; font-family: 'Fraunces', serif; font-size: clamp(2.7rem, 5.4vw, 5rem); line-height: 1.05; font-weight: 700; color: #F4F7FB; }
+    .ct-title em { font-style: italic; color: var(--ps-orange); }
+    .ct-main .ct-lead { font-size: clamp(1.1rem, 1.35vw, 1.25rem); line-height: 1.75; color: var(--ct-soft); }
+
+    .ct-media { position: relative; overflow: hidden; }
+    .ct-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ct-hero__media { background: var(--ct-mid); }
+    .ct-form-media { background: var(--ps-blue); }
+
+    /* Contact blocks */
+    .ct-details { display: grid; grid-template-columns: 0.9fr 1.12fr 1.12fr 1fr; }
+    .ct-block { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 17rem; padding: 3rem clamp(1.4rem, 2.4vw, 2.75rem); }
+    .ct-block--phone { background: var(--ps-orange); color: var(--ct-navy); }
+    .ct-block--email { background: var(--ps-blue); color: #fff; }
+    .ct-block--web { background: var(--ct-pale); color: var(--ct-navy); }
+    .ct-block--place { background: var(--ct-mid); color: #fff; }
+    .ct-icon { width: 44px; height: 44px; margin-bottom: auto; flex-shrink: 0; transition: transform 0.35s var(--ct-ease); }
+    .ct-block--email .ct-icon, .ct-block--place .ct-icon { color: #F29A45; }
+    .ct-block:hover .ct-icon { transform: translateY(-6px); }
+    .ct-main .ct-block h2 { margin: 2rem 0 0.7rem; font-family: 'Inter', sans-serif; font-size: 0.95rem; line-height: 1.3; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: inherit; }
+    .ct-block__body { width: 100%; min-height: 5.8rem; }
+    .ct-main .ct-block a, .ct-main .ct-block p { display: block; font-size: clamp(1.02rem, 1.25vw, 1.25rem); line-height: 1.55; font-weight: 600; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+    .ct-main .ct-block--phone a { width: fit-content; padding: 0.2rem 0; font-size: clamp(1.5rem, 1.9vw, 1.9rem); line-height: 1.35; font-weight: 700; }
+    .ct-main .ct-block a:hover { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
+    .ct-stretch::after { content: ""; position: absolute; inset: 0; }
+    .ct-block a:focus-visible { outline: none; text-decoration: underline; }
+    .ct-block--phone a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    .ct-stretch:focus-visible::after { outline: 3px solid currentColor; outline-offset: -8px; }
+
+    /* Form */
+    .ct-connect { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); background: var(--ct-sheet); }
+    .ct-form-media { min-height: 30rem; }
+    .ct-form-media img { object-position: 25% 50%; }
+    .ct-form-wrapper { display: flex; align-items: center; padding: clamp(4rem, 8vw, 7.5rem) var(--ct-pad); }
+    .ct-form { width: 100%; max-width: 46rem; margin: 0 auto; }
+    .ct-form-row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; }
+    .ct-form-group { display: flex; flex-direction: column; min-width: 0; margin-bottom: 1.5rem; }
+    .ct-main .ct-form-group label { margin: 0 0 0.6rem; font-size: 1.02rem; font-weight: 700; color: var(--ct-navy); }
+    .ct-main .ct-form-group input, .ct-main .ct-form-group textarea { width: 100%; min-height: 3.75rem; padding: 1rem 1.1rem; font-family: 'Inter', sans-serif; font-size: 1.1rem; color: var(--ct-navy); background: #F6F8FB; border: 2px solid #B4C0D2; border-radius: 0; outline: none; -webkit-appearance: none; appearance: none; transition: border-color 0.25s ease, background-color 0.25s ease; }
+    .ct-main .ct-form-group textarea { min-height: 11rem; line-height: 1.6; resize: vertical; }
+    .ct-main .ct-form-group input:focus, .ct-main .ct-form-group textarea:focus { border-color: var(--ct-navy); background: #fff; }
+    .ct-main .ct-submit-btn { width: 100%; min-height: 4.1rem; margin-top: 0.4rem; padding: 1.1rem 2rem; font-family: 'Inter', sans-serif; font-size: 1.15rem; font-weight: 700; color: #fff; background: var(--ct-navy); border: 0; border-radius: 0; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ct-ease); }
+    .ct-main .ct-submit-btn:hover { background: var(--ps-orange); color: var(--ct-navy); transform: translateY(-2px); }
+    .ct-main .ct-submit-btn:focus-visible { outline: 3px solid var(--ps-orange); outline-offset: 3px; }
+    .ct-main .ct-submit-btn:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+    /* form message after sending, and the hidden spam trap */
+    .ct-main .ps-form-status { margin-top: 1.25rem; font-size: 1.1rem; font-weight: 700; line-height: 1.6; color: var(--ct-navy); }
+    .ct-main .ps-form-status.is-error { color: #9B1C1C; }
+    .ps-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+
+    /* Movement: opacity and transform only */
+    .ct-fx .ct-rise { opacity: 0; transform: translateY(34px); }
+    .ct-fx .ct-media img { transform: scale(1.12); }
+    .ct-fx .is-in .ct-rise { opacity: 1; transform: none; transition: opacity 0.8s ease var(--d, 0s), transform 0.9s var(--ct-ease) var(--d, 0s); }
+    .ct-fx .ct-media.is-in img { transform: none; transition: transform 1.8s var(--ct-ease); }
+    .ct-fx .ct-block { opacity: 0; transform: translateY(48px); }
+    .ct-fx .ct-block.is-in { opacity: 1; transform: none; transition: opacity 0.7s ease var(--d, 0s), transform 0.85s var(--ct-ease) var(--d, 0s); }
+
+    @media (max-width: 1199px) {
+      .ct-details { grid-template-columns: 1fr 1fr; }
+      .ct-block { min-height: 15rem; }
     }
 
-    .ct-section {
-      padding: 7rem 5vw;
-      position: relative;
-    }
-
-    .ct-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    /* ── Typography ── */
-    .ct-eyebrow {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ps-blue);
-      display: block;
-      margin-bottom: 1rem;
-    }
-
-    .ct-title {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2.5rem, 5vw, 3.8rem);
-      line-height: 1.15;
-      font-weight: 600;
-      color: var(--ps-blue);
-      margin-bottom: 1.5rem;
-    }
-
-    .ct-title em {
-      color: var(--ps-orange);
-      font-style: italic;
-    }
-
-    .ct-lead {
-      font-family: 'Inter', sans-serif;
-      font-size: 1.1rem;
-      line-height: 1.8;
-      color: var(--ps-slate);
-      max-width: 700px;
-    }
-
-    /* ── 01. HERO ── */
-    .ct-hero {
-      min-height: 50vh;
-      display: flex;
-      align-items: center;
-      background: var(--ps-white);
-      border-bottom: 1px solid var(--ps-border);
-    }
-
-    /* ── 02. FORM & DETAILS ── */
-    .ct-connect {
-      background: var(--ps-bg);
-    }
-
-    .ct-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-
-    /* Form Styles */
-    .ct-form {
-      background: var(--ps-white);
-      padding: 3rem;
-      border-radius: 8px;
-      border: 1px solid var(--ps-border);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
-    }
-
-    .ct-form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .ct-form-group {
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 1.5rem;
-    }
-
-    .ct-form-row .ct-form-group {
-      margin-bottom: 0;
-    }
-
-    .ct-form-group label {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--ps-blue);
-      margin-bottom: 0.5rem;
-    }
-
-    .ct-form-group input,
-    .ct-form-group textarea {
-      width: 100%;
-      padding: 1rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 1rem;
-      color: var(--ps-text);
-      background: var(--ps-bg);
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 4px;
-      outline: none;
-      transition: border-color 0.3s ease;
-    }
-
-    .ct-form-group input:focus,
-    .ct-form-group textarea:focus {
-      border-color: var(--ps-blue);
-    }
-
-    .ct-submit-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--ps-orange);
-      color: var(--ps-white);
-      font-family: 'Inter', sans-serif;
-      font-size: 1rem;
-      font-weight: 500;
-      padding: 1rem 2.5rem;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background 0.3s ease, transform 0.2s ease;
-      width: 100%;
-    }
-
-    .ct-submit-btn:hover {
-      background: #D35400;
-      transform: translateY(-2px);
-    }
-
-    /* Details Column */
-    .ct-details {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-      padding-top: 1rem;
-    }
-
-    .ct-detail-block {
-      display: flex;
-      align-items: flex-start;
-      gap: 1.25rem;
-    }
-
-    .ct-detail-icon {
-      width: 28px;
-      height: 28px;
-      color: var(--ps-blue);
-      flex-shrink: 0;
-      margin-top: 0.15rem;
-    }
-
-    .ct-detail-text h4 {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--ps-blue);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 0.25rem;
-    }
-
-    .ct-detail-text p,
-    .ct-detail-text a {
-      font-family: 'Inter', sans-serif;
-      font-size: 1rem;
-      color: var(--ps-slate);
-      text-decoration: none;
-      line-height: 1.6;
-      transition: color 0.2s ease;
-      display: block;
-    }
-
-    .ct-detail-text a:hover {
-      color: var(--ps-orange);
-    }
-
-    /* Mobile Adjustments */
     @media (max-width: 900px) {
-      .ct-grid {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-      }
-      .ct-form-row {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        margin-bottom: 1.5rem;
-      }
-      .ct-form {
-        padding: 2rem;
-      }
+      .ct-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .ct-hero__text { padding-top: calc(var(--ct-nav-h) + 3rem); padding-bottom: 3.25rem; }
+      .ct-hero__media { aspect-ratio: 4 / 3; }
+      .ct-hero__media img { object-position: 50% 100%; }
+      .ct-form-media img { object-position: 50% 75%; }
+      .ct-connect { grid-template-columns: minmax(0, 1fr); }
+      .ct-form-media { min-height: 0; aspect-ratio: 4 / 3; }
+      .ct-form-wrapper { padding-top: 3.5rem; padding-bottom: 5.5rem; }
+    }
+
+    @media (max-width: 599px) {
+      .ct-details, .ct-form-row { grid-template-columns: minmax(0, 1fr); }
+      .ct-block { min-height: 0; padding-top: 2.4rem; padding-bottom: 2.4rem; }
+      .ct-icon { width: 38px; height: 38px; margin-bottom: 0; }
+      .ct-main .ct-block h2 { margin-top: 1.3rem; }
+      .ct-block__body { min-height: 0; }
+      .ct-main .ct-block a, .ct-main .ct-block p { font-size: 1.15rem; }
+      .ct-main .ct-block--phone a { font-size: 1.7rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ct-main * { transition: none !important; }
     }
   </style>
+  <script>
+    (function () {
+      var r = document.documentElement;
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        r.classList.add('ct-fx');
+        setTimeout(function () { if (!r.classList.contains('ct-ready')) r.classList.remove('ct-fx'); }, 3500);
+      }
+    })();
+  </script>
 </head>
 
 <body class="ps-page-body ct-body">
@@ -281,116 +178,115 @@
   </a>
 
   <!-- ═══ CONTENT ═══ -->
-  <main>
-    
-    <!-- HIDDEN ORIGINAL CODE -->
-    <div style="display: none;">
-      <!-- 01. HERO -->
-      <section class="ct-section ct-hero">
-        <div class="ct-inner">
-          <div class="ct-header">
-            <span class="ct-eyebrow gsap-fade-up">Contact Us</span>
-            <h1 class="ct-title gsap-fade-up">Let's Work <em>Together</em>.</h1>
-            <p class="ct-lead gsap-fade-up">
+  <main class="ct-main">
+
+    <!-- HERO -->
+    <section class="ct-hero">
+      <div class="ct-hero__text" data-reveal>
+        <div class="ct-hero__copy">
+          <span class="ct-eyebrow ct-rise" style="--d:0.05s">Contact Us</span>
+          <h1 class="ct-title ct-rise" style="--d:0.15s">Let's Work <em>Together</em>.</h1>
+          <p class="ct-lead ct-rise" style="--d:0.3s">
               Every business challenge presents an opportunity for growth. Whether you are looking to improve performance, understand your market, explore new opportunities, or develop practical business solutions, we are ready to support you.<br><br>
               Connect with PrimeStrategy Ghana Ltd. and let's explore how we can help you achieve your business objectives.
             </p>
-          </div>
         </div>
-      </section>
+      </div>
+      <!-- Image 1: images/contact/ct-hero.jpg -->
+      <div class="ct-media ct-hero__media" data-reveal>
+        <img src="images/contact/ct-hero.jpg" alt="" decoding="async" onerror="this.remove()">
+      </div>
+    </section>
 
-      <!-- 02. FORM & DETAILS -->
-      <section class="ct-section ct-connect">
-        <div class="ct-inner">
-          <div class="ct-grid">
-            
-            <!-- Left Side: Form -->
-            <div class="ct-form-wrapper gsap-fade-up">
-              <form class="ct-form" action="#" method="POST">
-                <div class="ct-form-row">
-                  <div class="ct-form-group">
-                    <label for="firstName">First Name</label>
-                    <input type="text" id="firstName" required>
-                  </div>
-                  <div class="ct-form-group">
-                    <label for="lastName">Last Name</label>
-                    <input type="text" id="lastName" required>
-                  </div>
-                </div>
-
-                <div class="ct-form-row">
-                  <div class="ct-form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" required>
-                  </div>
-                  <div class="ct-form-group">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone">
-                  </div>
-                </div>
-
-                <div class="ct-form-group">
-                  <label for="message">Your Message</label>
-                  <textarea id="message" rows="5" required></textarea>
-                </div>
-
-                <button type="submit" class="ct-submit-btn">Get in Touch</button>
-              </form>
-            </div>
-
-            <!-- Right Side: Details -->
-            <div class="ct-details gsap-fade-up">
-              
-              <div class="ct-detail-block">
-                <svg class="ct-detail-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <!-- CONTACT BLOCKS -->
+    <section class="ct-details">
+        <div class="ct-block ct-block--phone" style="--d:0.00s">
+          <svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
-                <div class="ct-detail-text">
-                  <h4>Phone</h4>
+          <h2>Phone</h2>
+          <div class="ct-block__body">
                   <a href="tel:0593418963">0593418963</a>
                   <a href="tel:0544020844">0544020844</a>
-                </div>
-              </div>
-
-              <div class="ct-detail-block">
-                <svg class="ct-detail-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          </div>
+        </div>
+        <div class="ct-block ct-block--email" style="--d:0.12s">
+          <svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                <div class="ct-detail-text">
-                  <h4>Email</h4>
-                  <a href="mailto:info@primestrategygh.com">info@primestrategygh.com</a>
-                </div>
-              </div>
-
-              <div class="ct-detail-block">
-                <svg class="ct-detail-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <h2>Email</h2>
+          <div class="ct-block__body">
+                  <a class="ct-stretch" href="mailto:info@primestrategygh.com">info@primestrategygh.com</a>
+          </div>
+        </div>
+        <div class="ct-block ct-block--web" style="--d:0.24s">
+          <svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                 </svg>
-                <div class="ct-detail-text">
-                  <h4>Website</h4>
-                  <a href="http://www.primestrategygh.com" target="_blank">www.primestrategygh.com</a>
-                </div>
-              </div>
-
-              <div class="ct-detail-block">
-                <svg class="ct-detail-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <h2>Website</h2>
+          <div class="ct-block__body">
+                  <a class="ct-stretch" href="http://www.primestrategygh.com" target="_blank" rel="noopener">www.primestrategygh.com</a>
+          </div>
+        </div>
+        <div class="ct-block ct-block--place" style="--d:0.36s">
+          <svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <div class="ct-detail-text">
-                  <h4>Location</h4>
+          <h2>Location</h2>
+          <div class="ct-block__body">
                   <p>Adjiringanor School Junction, Accra, Ghana.</p>
-                </div>
-              </div>
-
-            </div>
-
           </div>
         </div>
-      </section>
-    </div>
+    </section>
 
-    <!-- VISIBLE UNDER CONSTRUCTION PAGE -->
+    <!-- FORM -->
+    <section class="ct-connect">
+      <!-- Image 2: images/contact/ct-form.jpg -->
+      <div class="ct-media ct-form-media" data-reveal>
+        <img src="images/contact/ct-form.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
+      </div>
+      <div class="ct-form-wrapper" data-reveal>
+            <form class="ct-form" method="POST" data-ps-form="contact" data-success="Thank you. Your message has been sent." data-error="Sorry, your message could not be sent. Please try again.">
+                <!-- Email subject line, and a hidden trap for spam bots (leave both as they are) -->
+                <input type="hidden" name="_subject" value="New message: PrimeStrategy Contact">
+                <div class="ps-hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+
+                <div class="ct-rise ct-form-row" style="--d:0s">
+                  <div class="ct-form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="first_name" autocomplete="given-name" required>
+                  </div>
+                  <div class="ct-form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="last_name" autocomplete="family-name" required>
+                  </div>
+                </div>
+
+                <div class="ct-rise ct-form-row" style="--d:0.08s">
+                  <div class="ct-form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
+                  </div>
+                  <div class="ct-form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" autocomplete="tel">
+                  </div>
+                </div>
+
+                <div class="ct-rise ct-form-group" style="--d:0.16s">
+                  <label for="message">Your Message</label>
+                  <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+
+                <button type="submit" class="ct-rise ct-submit-btn" style="--d:0.24s">Get in Touch</button>
+                <p class="ps-form-status" role="status" aria-live="polite" hidden></p>
+              </form>
+      </div>
+    </section>
+
+    <div style="display: none;">
+    <!-- HIDDEN "COMING SOON" BLOCK -->
     <div style="min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 2rem; background-color: #FAFAFA; color: #2C3E50; position: relative; z-index: 10;">
       
       <!-- Background Glow -->
@@ -427,6 +323,7 @@
         }
       </style>
     </div>
+    </div>
 
   </main>
 
@@ -437,9 +334,22 @@
   <script src="js/nav.js"></script>
   <script src="js/transitions.js"></script>
   
-  <!-- GSAP Scroll Animations disabled because content is hidden -->
   <script>
-    // Scripts disabled for Under Construction phase
+    (function () {
+      var r = document.documentElement;
+      if (!r.classList.contains('ct-fx')) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.ct-main [data-reveal], .ct-block').forEach(function (el) { io.observe(el); });
+      r.classList.add('ct-ready');
+    })();
   </script>
+
+  <!-- Form sending: links are set in js/site-config.js -->
+  <script src="js/site-config.js"></script>
+  <script src="js/forms.js"></script>
 </body>
 </html>
