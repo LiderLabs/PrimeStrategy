@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
    PRIMESTRATEGY // HUB
-   Desktop: 3D card carousel.
-   Mobile (≤ 900px): vertical stack over the hub background.
+   Desktop: 3D card carousel (three.js is loaded only here).
+   Phone (≤ 900px): headline screen, then one swipe row of the five sections.
    ═══════════════════════════════════════════════════════════════ */
 
 (function () {
@@ -80,96 +80,64 @@
   var TOTAL = SECTIONS.length;
 
   /* ═══════════════════════════════════════════════════════════════
-     MOBILE
+     PHONE: one swipe row (styles live in index.html)
      ═══════════════════════════════════════════════════════════════ */
 
   function isMobile() {
     return window.innerWidth <= 900;
   }
 
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
   function buildMobile() {
     if (!mobileContainer) return;
 
-    // Create mobile cards HTML
-    var html = SECTIONS.map(function (s, i) {
-      return (
-        '<a href="' + s.href + '" class="mobile-card" style="background-image: url(\'' + s.image + '\'); animation-delay: ' + (0.1 * i) + 's;">' +
-          '<div class="mobile-card-content">' +
-            '<span class="mobile-card-subtitle">' + s.subtitle + '</span>' +
-            '<h2 class="mobile-card-title">' + s.title + '</h2>' +
-            '<p class="mobile-card-summary">' + s.summary + '</p>' +
-          '</div>' +
-        '</a>'
-      );
-    }).join("");
+    var track = el("div", "hm__track");
 
-    mobileContainer.innerHTML = html;
+    SECTIONS.forEach(function (s, i) {
+      var card = el("a", "hm__card");
+      card.href = s.href;
 
-    // Inject specific CSS for the mobile cards
-    var style = document.createElement('style');
-    style.innerHTML = `
-      .mobile-card {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-end;
-        min-height: 240px;
-        border-radius: 12px;
-        padding: 2rem;
-        text-decoration: none;
-        background-size: cover;
-        background-position: center;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        opacity: 0;
-        transform: translateY(30px);
-        animation: slideUpCard 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        margin-bottom: 1.5rem; /* Spacing between cards */
-      }
-      .mobile-card::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; right: 0; bottom: 0;
-        background: linear-gradient(to top, rgba(12,20,40,0.95) 0%, rgba(12,20,40,0.4) 60%, transparent 100%);
-        z-index: 1;
-      }
-      .mobile-card-content {
-        position: relative;
-        z-index: 2;
-      }
-      .mobile-card-subtitle {
-        display: block;
-        font-family: 'Inter', sans-serif;
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: #E86A34;
-        margin-bottom: 0.5rem;
-      }
-      .mobile-card-title {
-        font-family: 'Playfair Display', serif;
-        font-size: 1.6rem;
-        color: #FFFFFF;
-        margin: 0 0 0.5rem 0;
-      }
-      .mobile-card-summary {
-        font-family: 'Inter', sans-serif;
-        font-size: 0.85rem;
-        color: rgba(255,255,255,0.8);
-        margin: 0;
-        line-height: 1.5;
-      }
-      @keyframes slideUpCard {
-        to { opacity: 1; transform: translateY(0); }
-      }
-    `;
-    document.head.appendChild(style);
+      var img = el("img", "hm__img");
+      img.src = s.image;
+      img.alt = "";
+      img.decoding = "async";
+      if (i > 0) img.loading = "lazy";
+      if (s.mobilePosition) img.style.objectPosition = s.mobilePosition;
+      img.addEventListener("error", function () {
+        if (img.parentNode) img.parentNode.removeChild(img);
+      });
+      card.appendChild(img);
+
+      var body = el("div", "hm__body");
+      body.appendChild(el("h2", "hm__title", s.title));
+      body.appendChild(el("p", "hm__sub", s.subtitle));
+      body.appendChild(el("p", "hm__sum", s.summary));
+      body.appendChild(el("span", "hm__cta", s.ctaLabel));
+      card.appendChild(body);
+
+      track.appendChild(card);
+    });
+
+    mobileContainer.appendChild(track);
   }
 
   /* ═══════════════════════════════════════════════════════════════
      DESKTOP
      ═══════════════════════════════════════════════════════════════ */
+
+  function loadThree(done) {
+    if (typeof THREE !== "undefined") { done(); return; }
+    var s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+    s.onload = done;
+    document.head.appendChild(s);
+  }
 
   function buildDesktop() {
     if (!canvas || typeof THREE === "undefined") return;
@@ -284,8 +252,10 @@
         ctx.fillText(section.eyebrow, padX, padTop);
       }
 
+      /* Playfair listed first so the desktop cards keep the look they had
+         before Fraunces was added to the page for phones. */
       ctx.fillStyle = "#FFFFFF";
-      ctx.font = "700 130px 'Fraunces', 'Playfair Display', Georgia, serif";
+      ctx.font = "700 130px 'Playfair Display', 'Fraunces', Georgia, serif";
       ctx.letterSpacing = "-0.035em";
       var titleLines = wrapLines(ctx, section.title, padRight - padX);
       var titleHeight = (titleLines.length * 146);
@@ -313,7 +283,7 @@
       var currentY = startY;
 
       ctx.fillStyle = "#FFFFFF";
-      ctx.font = "700 130px 'Fraunces', 'Playfair Display', Georgia, serif";
+      ctx.font = "700 130px 'Playfair Display', 'Fraunces', Georgia, serif";
       ctx.letterSpacing = "-0.035em";
       for (var i = 0; i < titleLines.length && i < 3; i++) {
         ctx.fillText(titleLines[i], padX, currentY + (i * 146));
@@ -637,17 +607,16 @@
   if (isMobile()) {
     buildMobile();
   } else {
-    buildDesktop();
+    loadThree(buildDesktop);
   }
 
-  // Handle window resizing (switching between mobile stack and desktop 3D carousel)
+  // Reload once if the window crosses the 900px line (phone layout <-> desktop carousel)
   var resizeTimer;
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      // Reload the page smoothly if they cross the 900px threshold
-      if ((window.innerWidth <= 900 && !mobileContainer.hasChildNodes()) || 
-          (window.innerWidth > 900 && mobileContainer.hasChildNodes())) {
+      var built = !!(mobileContainer && mobileContainer.hasChildNodes());
+      if ((window.innerWidth <= 900 && !built) || (window.innerWidth > 900 && built)) {
         window.location.reload();
       }
     }, 500);

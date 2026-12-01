@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/shared.css">
   <link rel="stylesheet" href="css/hub.css">
@@ -19,6 +19,12 @@
       width: 100%;
       background-color: #0c1428;
     }
+
+    /* Shade over the phone video (a plain layer, no filters) */
+    .bg-shade { display: none; }
+
+    /* Hero text: stops the bottom of letters being clipped by the word reveal */
+    .word-wrap { padding-bottom: 0.14em; margin-bottom: -0.14em; }
 
     /* ═══════════════════════════════════════════════
        DESKTOP STYLES (≥ 901px)
@@ -77,110 +83,19 @@
         animation-delay: 2.6s;
       }
 
+      /* the phone copy of the buttons is not used on desktop */
+      #mobileHeroBtns { display: none; }
+
       .hub__topbar {
         position: absolute;
         top: 20px; left: 20px;
         z-index: 20;
       }
+      .hub__topbar::before { display: none; }
     }
 
-    /* ═══════════════════════════════════════════════
-       MOBILE STYLES (≤ 900px)
-       ═══════════════════════════════════════════════ */
-    @media (max-width: 900px) {
-      body, html {
-        height: auto;
-        overflow-x: hidden;
-        overflow-y: auto;
-      }
-
-      /* Ensure video is fixed and behind everything */
-      .bg-video {
-        position: fixed;
-        top: 0; left: 0;
-        width: 100vw; height: 100vh;
-        object-fit: cover;
-        z-index: -2; /* Pushed far back */
-        filter: brightness(0.3); 
-      }
-
-      /* Logo locked to top center */
-      .hub__topbar {
-        position: fixed;
-        top: 15px; 
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 50; 
-      }
-      
-      .hub__brand img {
-        height: 35px; 
-      }
-
-      /* Make the header flow naturally down the page */
-      .hero-header {
-        position: relative;
-        width: 100%;
-        padding: 8rem 5vw 2rem 5vw; 
-        background: transparent; /* Let video show through */
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        z-index: 10;
-      }
-
-      .hero-header h1 {
-        font-size: 2.6rem;
-      }
-
-      .hero-header p {
-        font-size: 0.95rem;
-        padding: 0;
-      }
-
-      /* The container for the mobile cards */
-      .hub {
-        position: relative;
-        width: 100%;
-        height: auto;
-        z-index: 5;
-        padding-bottom: 4rem;
-        background: transparent !important;
-      }
-
-      #hub-canvas {
-        display: none;
-      }
-
-      .hub-mobile {
-        position: relative;
-        width: 100%;
-        height: auto;
-        padding: 2rem 5vw;
-      }
-
-      /* Format the mobile buttons to sit under the text */
-      .hero-footer-buttons {
-        position: relative;
-        bottom: auto; left: auto;
-        transform: none;
-        margin-top: 2rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        width: 100%;
-        opacity: 0;
-        animation: fadeIn 1.2s ease-out forwards;
-        animation-delay: 1s;
-      }
-
-      .btn {
-        width: 100%;
-        text-align: center;
-        padding: 1rem;
-      }
-    }
+    /* Desktop: the phone row stays empty and hidden */
+    .hm { display: none; }
 
     /* ═══════════════════════════════════════════════
        SHARED TYPOGRAPHY & ANIMATIONS
@@ -289,6 +204,212 @@
       border-color: #FFFFFF; background-color: rgba(255, 255, 255, 0.1); 
       transform: translateY(-2px); 
     }
+
+    /* ═══════════════════════════════════════════════
+       PHONE STYLES (≤ 900px)
+       First screen: headline, text, buttons.
+       Below it: the five sections in one swipe row.
+       ═══════════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      body, html {
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+      /* the colour goes on html, so the body does not paint over the video */
+      html { background-color: #06101D; }
+      body { background-color: transparent; }
+
+      /* Video sits behind everything; the shade layer darkens it */
+      .bg-video {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        object-fit: cover;
+        z-index: -2;
+        filter: none;
+        animation: none;
+      }
+      .bg-shade {
+        display: block;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        z-index: -1;
+        background: rgba(6, 16, 29, 0.62);
+        pointer-events: none;
+      }
+
+      /* Logo: top left, scrolls away with the page so it never sits on text */
+      .hub { position: static; width: 100%; height: auto; overflow: visible; background: transparent !important; padding-bottom: 3rem; }
+      .hub__topbar {
+        position: absolute;
+        top: 0; left: 0; right: auto;
+        transform: none;
+        padding: 20px 1.35rem;
+        z-index: 50;
+      }
+      .hub__topbar::before { display: none; }
+      .hub__brand { filter: none; }
+      .hub__brand img { height: 34px; width: auto; }
+
+      /* First screen */
+      .hero-header {
+        position: relative;
+        width: 100%;
+        min-height: calc(100vh - 120px);
+        min-height: calc(100svh - 120px);
+        padding: 100px 1.35rem 2.5rem;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        text-align: left;
+        z-index: 10;
+      }
+      .hero-header h1 {
+        font-family: 'Fraunces', 'Playfair Display', Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(2.7rem, 12vw, 3.6rem);
+        line-height: 1.08;
+        letter-spacing: -0.015em;
+        margin: 0 0 1.25rem;
+        text-shadow: none;
+      }
+      .hero-header h1 .highlight { color: #E67E22; font-style: italic; }
+      .hero-header p {
+        font-size: 1.15rem;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 34rem;
+        margin: 0;
+        padding: 0;
+        text-shadow: none;
+      }
+
+      #desktopHeroBtns { display: none; }
+      .hero-footer-buttons {
+        position: static;
+        transform: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        width: 100%;
+        max-width: 26rem;
+        margin-top: 2rem;
+        opacity: 0;
+        animation: fadeIn 1.2s ease-out 2.4s forwards;
+      }
+      .btn {
+        width: 100%;
+        text-align: center;
+        padding: 1.05rem 1rem;
+        font-size: 0.95rem;
+        border-radius: 4px;
+        box-shadow: none;
+      }
+      .btn-primary { background-color: #E67E22; border-color: #E67E22; }
+      .btn-secondary {
+        background-color: transparent;
+        border-color: rgba(255, 255, 255, 0.55);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      .btn:hover { transform: none; box-shadow: none; }
+      .btn-primary:hover { background-color: #E67E22; border-color: #E67E22; }
+      .btn-secondary:hover { background-color: transparent; border-color: rgba(255, 255, 255, 0.55); }
+
+      /* The swipe row */
+      #hub-canvas { display: none !important; }
+      .hm {
+        display: block;
+        position: relative;
+        z-index: 5;
+      }
+      .hm__track {
+        display: flex;
+        gap: 14px;
+        padding: 0 1.35rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 1.35rem;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .hm__track::-webkit-scrollbar { display: none; }
+      .hm__card {
+        flex: 0 0 min(82vw, 22rem);
+        display: flex;
+        flex-direction: column;
+        background: #0A1428;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+        overflow: hidden;
+        color: #FFFFFF;
+        text-decoration: none;
+        scroll-snap-align: start;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .hm__card:last-child { margin-right: 1.35rem; }
+      .hm__card:active { opacity: 0.9; }
+      .hm__img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: #132340;
+      }
+      .hm__body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 1.3rem 1.3rem 1.4rem;
+      }
+      .hm__title {
+        font-family: 'Fraunces', 'Playfair Display', Georgia, serif;
+        font-weight: 600;
+        font-size: 1.7rem;
+        line-height: 1.12;
+        letter-spacing: -0.01em;
+        color: #FFFFFF;
+        margin: 0 0 0.6rem;
+      }
+      .hm__sub {
+        font-family: 'Inter', sans-serif;
+        font-weight: 500;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: #FFFFFF;
+        margin: 0 0 0.7rem;
+      }
+      .hm__sum {
+        font-family: 'Inter', sans-serif;
+        font-weight: 400;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.82);
+        margin: 0;
+      }
+      .hm__cta {
+        margin-top: auto;
+        padding-top: 1.1rem;
+        font-family: 'Inter', sans-serif;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #E67E22;
+      }
+      .hm__cta::after { content: "\2192"; margin-left: 0.5rem; }
+    }
+
+
+    @media (prefers-reduced-motion: reduce) {
+      .word { animation: none; opacity: 1; transform: none; }
+      .bg-video { animation: none; }
+      .hero-footer-buttons { animation: none; opacity: 1; }
+    }
   </style>
 </head>
 
@@ -297,10 +418,16 @@
   <div class="ps-cursor-dot"></div>
   <div class="ps-cursor-ring"></div>
 
-  <!-- 1. BACKGROUND VIDEO -->
-  <video class="bg-video" autoplay loop muted playsinline poster="images/about-bg.jpg">
-    <source src="images/reception-bg.mp4" type="video/mp4">
-  </video>
+  <!-- 1. BACKGROUND VIDEO (source is chosen by the script below) -->
+  <video class="bg-video" autoplay loop muted playsinline preload="auto" poster="images/about-bg.jpg"></video>
+  <div class="bg-shade" aria-hidden="true"></div>
+
+  <!-- LOGO (sits above the heading gradient so it is clearly visible) -->
+  <header class="hub__topbar">
+    <a class="hub__brand" href="index.html" aria-label="PrimeStrategy Home">
+      <img src="images/ps-logo.png" alt="PrimeStrategy Accra | Washington D.C.">
+    </a>
+  </header>
 
   <!-- 2. TOP TEXT OVERLAY -->
   <div class="hero-header">
@@ -334,7 +461,7 @@
       <span class="word-wrap"><span class="word delay-25">solutions.</span></span>
     </p>
 
-    <div class="hero-footer-buttons" id="mobileHeroBtns" style="display: none;">
+    <div class="hero-footer-buttons" id="mobileHeroBtns">
       <a href="services.html" class="btn btn-primary">Explore Our Services</a>
       <a href="contact.html" class="btn btn-secondary">Partner with Us</a>
     </div>
@@ -349,37 +476,50 @@
 
     <canvas id="hub-canvas"></canvas>
     
-    <div class="hub-mobile" id="hubMobile" aria-hidden="true"></div>
+    <nav class="hm" id="hubMobile" aria-label="Sections"></nav>
 
-    <header class="hub__topbar">
-      <a class="hub__brand" href="index.html" aria-label="PrimeStrategy Home">
-        <img src="images/ps-logo-light.png" alt="PrimeStrategy">
-      </a>
-    </header>
   </div>
 
-  <!-- 4. DESKTOP BOTTOM BUTTONS (Hidden on mobile) -->
+  <!-- 4. DESKTOP BOTTOM BUTTONS -->
   <div class="hero-footer-buttons" id="desktopHeroBtns">
     <a href="services.html" class="btn btn-primary">Explore Our Services</a>
     <a href="contact.html" class="btn btn-secondary">Partner with Us</a>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="js/cursor.js"></script>
   <script src="js/hub.js"></script>
 
+  <!-- Background video: light file on phones, full file on desktop -->
   <script>
-    function toggleButtons() {
-      if (window.innerWidth <= 900) {
-        document.getElementById('mobileHeroBtns').style.display = 'flex';
-        document.getElementById('desktopHeroBtns').style.display = 'none';
-      } else {
-        document.getElementById('mobileHeroBtns').style.display = 'none';
-        document.getElementById('desktopHeroBtns').style.display = 'flex';
+  (function () {
+    var v = document.querySelector('.bg-video');
+    if (!v) return;
+    var phone = window.matchMedia('(max-width: 900px)').matches;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var saver = !!(navigator.connection && navigator.connection.saveData);
+    if (reduce || saver) return;            /* poster photo only */
+
+    var full = 'images/reception-bg.mp4';
+    var light = 'images/reception-bg-mobile.mp4';
+
+    /* if the phone file is missing, fall back to the full file once */
+    v.addEventListener('error', function () {
+      if (phone && v.getAttribute('src') === light) {
+        v.setAttribute('src', full);
+        v.load();
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
       }
-    }
-    window.addEventListener('resize', toggleButtons);
-    toggleButtons();
+    });
+
+    v.setAttribute('src', phone ? light : full);
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+
+    /* save battery when the tab is hidden */
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) v.pause();
+      else { var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+    });
+  })();
   </script>
 
 </body>
