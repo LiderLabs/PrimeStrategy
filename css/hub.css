@@ -104,6 +104,30 @@ html, body {
   pointer-events: none;
 }
 
+/* Desktop only: a deeper, longer dark band behind the logo so the PrimeStrategy
+   name and "Accra | Washington D.C." stay clear over the bright background.
+   Phones (900px and under) are not affected. */
+@media (min-width: 901px) {
+  .hub__topbar::before {
+    top: -32px;
+    left: -44px;
+    right: -100vw;
+    height: 190px;
+    background: linear-gradient(
+      180deg,
+      rgba(6, 20, 40, 0.90) 0%,
+      rgba(6, 20, 40, 0.80) 38%,
+      rgba(6, 20, 40, 0.42) 72%,
+      rgba(6, 20, 40, 0.0) 100%
+    );
+  }
+  .hub__brand,
+  .hub__brand:hover {
+    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55))
+            drop-shadow(0 0 2px rgba(0, 0, 0, 0.40));
+  }
+}
+
 #hub-canvas {
   position: absolute;
   inset: 0;
