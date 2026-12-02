@@ -1,7 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════
    PRIMESTRATEGY // HUB
    Desktop: 3D card carousel (three.js is loaded only here).
-   Phone (≤ 900px): headline screen, then one swipe row of the five sections.
+   Phone (≤ 900px): smooth horizontal scroll-snap showcase with
+   depth scale, image parallax, and interactive progress pills.
    ═══════════════════════════════════════════════════════════════ */
 
 (function () {
@@ -16,8 +17,8 @@
   var SECTIONS = [
     {
       id: "about",
-      eyebrow: "", 
-      title: "About Us", 
+      eyebrow: "",
+      title: "About Us",
       subtitle: "What We Do. Dedicated to helping organizations achieve sustainable growth.",
       summary: "We are an indigenous consulting firm providing practical solutions through strategic advisory, market research, and data analytics to public and private sector organizations.",
       href: "about.html",
@@ -28,8 +29,8 @@
     },
     {
       id: "services",
-      eyebrow: "", 
-      title: "Our Services", 
+      eyebrow: "",
+      title: "Our Services",
       subtitle: "Insights. Strategy. Solutions.",
       summary: "We develop practical solutions through research, business intelligence, and industry expertise to improve performance and support sustainable growth.",
       href: "services.html",
@@ -40,8 +41,8 @@
     },
     {
       id: "client-experience",
-      eyebrow: "", 
-      title: "Client Experience", 
+      eyebrow: "",
+      title: "Client Experience",
       subtitle: "Our Work. Our Impact.",
       summary: "We measure our success by the value we create for the organizations we serve. Explore our project experiences, client partnerships, and the impact of our work.",
       href: "client-experience.html",
@@ -52,8 +53,8 @@
     },
     {
       id: "careers",
-      eyebrow: "", 
-      title: "Careers & Opportunities", 
+      eyebrow: "",
+      title: "Careers & Opportunities",
       subtitle: "Building Tomorrow's Business Leaders.",
       summary: "We invest in the next generation through practical learning opportunities and professional development to help individuals grow and succeed.",
       href: "careers.html",
@@ -64,8 +65,8 @@
     },
     {
       id: "contact",
-      eyebrow: "", 
-      title: "Contact Us", 
+      eyebrow: "",
+      title: "Contact Us",
       subtitle: "Let's Work Together.",
       summary: "Every business challenge presents an opportunity for growth. Connect with us to explore how we can help you achieve your business objectives.",
       href: "contact.html",
@@ -80,7 +81,7 @@
   var TOTAL = SECTIONS.length;
 
   /* ═══════════════════════════════════════════════════════════════
-     PHONE: one swipe row (styles live in index.html)
+     PHONE: horizontal scroll-snap showcase with parallax & pills
      ═══════════════════════════════════════════════════════════════ */
 
   function isMobile() {
@@ -94,20 +95,138 @@
     return n;
   }
 
+  function injectMobileStyles() {
+    if (document.getElementById("hubMobileUxStyle")) return;
+    var style = document.createElement("style");
+    style.id = "hubMobileUxStyle";
+    style.textContent = [
+      "#hubMobile { width: 100%; position: relative; padding: 0.25rem 0 1.25rem; }",
+      "#hubMobile .hm__track {",
+      "  display: flex; align-items: stretch; gap: 14px;",
+      "  overflow-x: auto; overflow-y: visible;",
+      "  scroll-snap-type: x mandatory;",
+      "  padding: 1rem max(18px, calc(50% - min(41vw, 190px))) 1.5rem;",
+      "  scroll-padding-inline: max(18px, calc(50% - min(41vw, 190px)));",
+      "  scrollbar-width: none; -ms-overflow-style: none;",
+      "  -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;",
+      "  touch-action: pan-x pan-y;",
+      "}",
+      "#hubMobile .hm__track::-webkit-scrollbar { display: none; }",
+      "#hubMobile .hm__card {",
+      "  position: relative; flex: 0 0 min(82vw, 380px); min-height: 410px;",
+      "  scroll-snap-align: center; scroll-snap-stop: always;",
+      "  border-radius: 18px; overflow: hidden; text-decoration: none;",
+      "  display: flex; flex-direction: column; justify-content: flex-end;",
+      "  background: #0E1B33; border: 1px solid rgba(255, 255, 255, 0.14);",
+      "  box-shadow: 0 18px 40px rgba(4, 10, 24, 0.45);",
+      "  transform-origin: center center; will-change: transform, opacity;",
+      "  transition: border-color 0.3s ease, box-shadow 0.35s ease;",
+      "}",
+      "#hubMobile .hm__card.is-active {",
+      "  border-color: rgba(230, 126, 34, 0.55);",
+      "  box-shadow: 0 24px 54px rgba(4, 10, 24, 0.62);",
+      "}",
+      "#hubMobile .hm__img {",
+      "  position: absolute; inset: 0; width: 100%; height: 100%;",
+      "  object-fit: cover; z-index: 0; pointer-events: none;",
+      "  will-change: transform;",
+      "}",
+      "#hubMobile .hm__card::after {",
+      "  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;",
+      "  background: linear-gradient(180deg, rgba(10, 20, 40, 0.18) 0%, rgba(10, 20, 40, 0.56) 40%, rgba(6, 16, 29, 0.94) 100%);",
+      "}",
+      "#hubMobile .hm__body {",
+      "  position: relative; z-index: 2; padding: 1.5rem 1.35rem 1.45rem;",
+      "  display: flex; flex-direction: column; gap: 0.55rem;",
+      "}",
+      "#hubMobile .hm__title {",
+      "  margin: 0; font-family: 'Fraunces', Georgia, serif; font-weight: 700;",
+      "  font-size: clamp(1.6rem, 6vw, 2rem); line-height: 1.12; color: #FFFFFF;",
+      "}",
+      "#hubMobile .hm__sub {",
+      "  margin: 0; font-family: 'Inter', sans-serif; font-weight: 600;",
+      "  font-size: 0.92rem; line-height: 1.45; color: #FFEBD2;",
+      "}",
+      "#hubMobile .hm__sum {",
+      "  margin: 0.15rem 0 0.55rem; font-family: 'Inter', sans-serif; font-weight: 400;",
+      "  font-size: 0.9rem; line-height: 1.55; color: rgba(255, 255, 255, 0.86);",
+      "}",
+      "#hubMobile .hm__cta {",
+      "  align-self: flex-start; display: inline-flex; align-items: center; gap: 0.5rem;",
+      "  padding: 0.68rem 1.15rem; border-radius: 999px;",
+      "  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25);",
+      "  font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 700;",
+      "  letter-spacing: 0.04em; color: #FFFFFF;",
+      "  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;",
+      "}",
+      "#hubMobile .hm__cta::after { content: '\\2192'; font-size: 0.95em; transition: transform 0.3s ease; }",
+      "#hubMobile .hm__card.is-active .hm__cta {",
+      "  background: #E67E22; border-color: #E67E22; color: #0A1428;",
+      "}",
+      "#hubMobile .hm__card.is-active .hm__cta::after { transform: translateX(2px); }",
+      "#hubMobile .hm__controls {",
+      "  display: flex; flex-direction: column; align-items: center; gap: 0.65rem; margin-top: 0.25rem;",
+      "}",
+      "#hubMobile .hm__dots {",
+      "  display: flex; align-items: center; justify-content: center; gap: 8px;",
+      "}",
+      "#hubMobile .hm__dot {",
+      "  width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px;",
+      "  background: rgba(255, 255, 255, 0.28); cursor: pointer;",
+      "  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;",
+      "}",
+      "#hubMobile .hm__dot.is-active { width: 26px; background: #E67E22; }",
+      "#hubMobile .hm__hint {",
+      "  font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 500;",
+      "  letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.62);",
+      "  display: inline-flex; align-items: center; gap: 0.4rem;",
+      "  transition: opacity 0.4s ease, transform 0.4s ease;",
+      "}",
+      "#hubMobile .hm__hint.is-hidden { opacity: 0; transform: translateY(-4px); pointer-events: none; }",
+      "@media (prefers-reduced-motion: reduce) {",
+      "  #hubMobile .hm__card, #hubMobile .hm__img, #hubMobile .hm__dot { transition: none !important; }",
+      "}"
+    ].join("\n");
+    document.head.appendChild(style);
+  }
+
   function buildMobile() {
     if (!mobileContainer) return;
+    injectMobileStyles();
 
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var track = el("div", "hm__track");
+    var cards = [];
+    var imgs = [];
+    var dots = [];
+    var activeIdx = 0;
+
+    var controls = el("div", "hm__controls");
+    var dotsWrap = el("div", "hm__dots");
+    dotsWrap.setAttribute("role", "tablist");
+    dotsWrap.setAttribute("aria-label", "Explore sections");
+
+    var hint = el("div", "hm__hint", "Swipe to explore \u2192");
+
+    function scrollToCard(index) {
+      var target = cards[index];
+      if (!target) return;
+      var left = target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2;
+      track.scrollTo({
+        left: Math.max(0, left),
+        behavior: reduced ? "auto" : "smooth"
+      });
+    }
 
     SECTIONS.forEach(function (s, i) {
-      var card = el("a", "hm__card");
+      var card = el("a", "hm__card" + (i === 0 ? " is-active" : ""));
       card.href = s.href;
 
       var img = el("img", "hm__img");
       img.src = s.image;
       img.alt = "";
       img.decoding = "async";
-      if (i > 0) img.loading = "lazy";
+      if (i > 1) img.loading = "lazy";
       if (s.mobilePosition) img.style.objectPosition = s.mobilePosition;
       img.addEventListener("error", function () {
         if (img.parentNode) img.parentNode.removeChild(img);
@@ -121,10 +240,100 @@
       body.appendChild(el("span", "hm__cta", s.ctaLabel));
       card.appendChild(body);
 
+      /* Tapping a peeking side card centers it first; tapping the centered card opens it */
+      card.addEventListener("click", function (e) {
+        if (i !== activeIdx) {
+          e.preventDefault();
+          scrollToCard(i);
+        }
+      });
+
       track.appendChild(card);
+      cards.push(card);
+      imgs.push(img);
+
+      var dot = el("button", "hm__dot" + (i === 0 ? " is-active" : ""));
+      dot.type = "button";
+      dot.setAttribute("aria-label", "View " + s.title);
+      dot.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+      dot.addEventListener("click", function () {
+        scrollToCard(i);
+      });
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
     });
 
+    controls.appendChild(dotsWrap);
+    controls.appendChild(hint);
+
     mobileContainer.appendChild(track);
+    mobileContainer.appendChild(controls);
+
+    var ticking = false;
+    var hintDismissed = false;
+
+    function updateCards() {
+      ticking = false;
+      var trackCenter = track.scrollLeft + track.clientWidth / 2;
+      var closestIdx = 0;
+      var closestDist = Infinity;
+
+      if (!hintDismissed && track.scrollLeft > 16) {
+        hintDismissed = true;
+        hint.classList.add("is-hidden");
+      }
+
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i];
+        var cw = c.offsetWidth || 300;
+        var cardCenter = c.offsetLeft + cw / 2;
+        var rawDist = cardCenter - trackCenter;
+        var absDist = Math.abs(rawDist);
+
+        if (absDist < closestDist) {
+          closestDist = absDist;
+          closestIdx = i;
+        }
+
+        if (!reduced) {
+          var norm = Math.max(-1.4, Math.min(1.4, rawDist / (cw + 14)));
+          var absNorm = Math.abs(norm);
+          var scale = 1 - absNorm * 0.08;
+          var rotY = Math.max(-7, Math.min(7, norm * -5));
+          var opacity = Math.max(0.58, 1 - absNorm * 0.32);
+
+          c.style.transform = "perspective(900px) scale(" + scale.toFixed(3) + ") rotateY(" + rotY.toFixed(2) + "deg)";
+          c.style.opacity = opacity.toFixed(3);
+
+          var im = imgs[i];
+          if (im && im.parentNode) {
+            im.style.transform = "translate3d(" + (norm * -18).toFixed(1) + "px, 0, 0) scale(1.1)";
+          }
+        }
+      }
+
+      if (closestIdx !== activeIdx) {
+        activeIdx = closestIdx;
+      }
+
+      for (var j = 0; j < cards.length; j++) {
+        var isAct = j === activeIdx;
+        cards[j].classList.toggle("is-active", isAct);
+        dots[j].classList.toggle("is-active", isAct);
+        dots[j].setAttribute("aria-pressed", isAct ? "true" : "false");
+      }
+    }
+
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateCards);
+      }
+    }
+
+    track.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    requestAnimationFrame(updateCards);
   }
 
   /* ═══════════════════════════════════════════════════════════════
@@ -144,7 +353,7 @@
 
     var CARD_W = 7.6, CARD_H = 4.28, CARD_D = 0.10, FLOOR_Y = -2.9;
 
-    var BASE_CAM_POS = new THREE.Vector3(0, 0.2, 17.0); 
+    var BASE_CAM_POS = new THREE.Vector3(0, 0.2, 17.0);
     var BASE_CAM_LOOK = new THREE.Vector3(0, 0.0, 0);
 
     var width = hub.clientWidth || window.innerWidth;
@@ -252,8 +461,6 @@
         ctx.fillText(section.eyebrow, padX, padTop);
       }
 
-      /* Playfair listed first so the desktop cards keep the look they had
-         before Fraunces was added to the page for phones. */
       ctx.fillStyle = "#FFFFFF";
       ctx.font = "700 130px 'Playfair Display', 'Fraunces', Georgia, serif";
       ctx.letterSpacing = "-0.035em";
@@ -272,10 +479,10 @@
       var sumLines = wrapLines(ctx, section.summary, padRight - padX);
       var sumHeight = (Math.min(sumLines.length, 5) * 68);
 
-      var gaps = 60; 
+      var gaps = 60;
       var totalTextHeight = titleHeight + gaps + subHeight + gaps + sumHeight;
       var startY = (H - totalTextHeight) / 2 - 60;
-      
+
       if (section.eyebrow) {
         startY = padTop + 100;
       }
