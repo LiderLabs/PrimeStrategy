@@ -75,28 +75,11 @@
       pointer-events: none;
     }
 
-    /* Navigation additions */
+    /* Keep white navbar consistent with other pages so logo & hamburger show clearly */
     body.ab-page .ps-nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      transition: background .45s ease, box-shadow .45s ease;
+      background: #FFFFFF;
+      box-shadow: 0 1px 0 rgba(10, 20, 40, 0.08);
     }
-    body.ab-page .ps-nav.is-scrolled {
-      background: rgba(10, 20, 40, .94);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, .07);
-    }
-    body.ab-page .ps-nav__brand,
-    body.ab-page .ps-nav__toggle { position: relative; z-index: 2; }
-
-    body.ab-page .ps-nav.ab-menu-mode .ps-nav__links {
-      position: fixed; inset: 0; z-index: -1;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 1.6rem; padding: 6rem 2rem 3rem;
-      background: rgba(6, 16, 29, .98);
-      opacity: 0; visibility: hidden; transform: translateY(-14px);
-      transition: opacity .4s ease, transform .5s var(--ease), visibility .4s;
-    }
-    body.ab-page .ps-nav.ab-menu-mode.is-open .ps-nav__links { opacity: 1; visibility: visible; transform: none; }
-    body.ab-page .ps-nav.ab-menu-mode .ps-nav__links a { font-family: 'Fraunces', serif; font-size: 1.7rem; color: #fff; }
 
     /* Section architecture (static: no clip-path or filter animation) */
     .ab-section { position: relative; isolation: isolate; }
@@ -632,13 +615,15 @@
     <span>Back to Homepage</span>
   </a>
 
+  <script src="js/cursor.js"></script>
+  <script src="js/nav.js"></script>
+
   <script>
     (function () {
       'use strict';
 
       var root = document.documentElement;
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var nav = document.getElementById('siteNav');
       var hero = document.querySelector('.ab-hero');
       var heroMedia = document.querySelector('.ab-hero__media');
       var heroContent = document.querySelector('.ab-hero__content');
@@ -734,7 +719,7 @@
         s.appendChild(d);
         return d;
       });
-      var ticking = false, vh = window.innerHeight, docMax = 1, navOn = false, heroCovered = false;
+      var ticking = false, vh = window.innerHeight, docMax = 1, heroCovered = false;
 
       /* The hero video is wasted data on phones, so drop it there */
       if (heroVideo && window.innerWidth <= 700) {
@@ -773,8 +758,6 @@
 
         /* writes */
         if (progress) progress.style.transform = 'scaleX(' + Math.min(1, y / docMax).toFixed(4) + ')';
-        var on = y > 30;
-        if (nav && on !== navOn) { navOn = on; nav.classList.toggle('is-scrolled', on); }
 
         if (reduce) return;
 
@@ -850,34 +833,6 @@
         });
       }
 
-      /* Mobile menu */
-      var toggle = nav ? nav.querySelector('.ps-nav__toggle') : null;
-
-      function setMenu(open) {
-        if (!nav || !toggle) return;
-        nav.classList.toggle('is-open', open);
-        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-        document.body.style.overflow = open ? 'hidden' : '';
-      }
-
-      function checkMenuMode() {
-        if (!nav || !toggle) return;
-        var visible = getComputedStyle(toggle).display !== 'none';
-        nav.classList.toggle('ab-menu-mode', visible);
-        if (!visible) setMenu(false);
-      }
-
-      if (toggle) {
-        toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
-        window.addEventListener('resize', checkMenuMode);
-        checkMenuMode();
-      }
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') setMenu(false);
-      });
-
       /* Page transitions between pages */
       document.addEventListener('click', function (e) {
         var a = e.target.closest ? e.target.closest('a[href]') : null;
@@ -886,7 +841,6 @@
         if (!href || href.charAt(0) === '#' || /^(https?:|mailto:|tel:)/i.test(href)) return;
         if (a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        setMenu(false);
         curtain.classList.add('is-leaving');
         setTimeout(function () { window.location.href = href; }, 650);
       });

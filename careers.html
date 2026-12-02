@@ -202,6 +202,7 @@
     /* form message after sending, and the hidden spam trap */
     .cr-form .ps-form-status { margin: 1.25rem 0 0; font: 600 1.05rem/1.6 'Inter', sans-serif; color: var(--cr-hero); }
     .cr-form .ps-form-status.is-error { color: #9B1C1C; }
+    .ps-form-status[hidden] { display: none; }
     .ps-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 
     /* quiet reveal on scroll (only with motion) */
@@ -346,11 +347,11 @@
             <p class="cr-lead">Fill in the form below to apply for our internship cohort or a professional role. Our team reviews every application.</p>
           </div>
 
-          <form class="cr-form cr-rv" style="--d:.15s" data-ps-form="careers" data-success="Thank you. Your application has been submitted." data-error="Sorry, your application could not be sent. Please try again.">
+          <form class="cr-form cr-rv" style="--d:.15s" action="https://formspree.io/f/mvkajllp" method="POST" enctype="multipart/form-data" data-ps-form="careers" data-success="Thank you. Your application has been submitted." data-error="Sorry, your application could not be sent. Please try again.">
             <div class="cr-progress" role="progressbar" aria-label="Application progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
 
             <!-- Email subject line, and a hidden trap for spam bots (leave both as they are) -->
-            <input type="hidden" name="_subject" value="New application: PrimeStrategy Careers &amp; Opportunities">
+            <input type="hidden" name="_subject" value="New application: PrimeStrategy Careers & Opportunities">
             <div class="ps-hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
 
             <div class="cr-form-group cr-form-group--static">
@@ -539,5 +540,70 @@
   <!-- Form sending: links are set in js/site-config.js -->
   <script src="js/site-config.js"></script>
   <script src="js/forms.js"></script>
+
+  <!-- Built-in fallback Formspree handler (runs if js/forms.js did not attach) -->
+  <script>
+  (function () {
+    'use strict';
+    var form = document.querySelector('form[data-ps-form="careers"]');
+    if (!form || form._psBound) return;
+    form._psBound = true;
+
+    var cfg = (window.PS_CONFIG && window.PS_CONFIG.forms) || {};
+    var url = cfg.careers || form.getAttribute('action');
+    var btn = form.querySelector('[type="submit"]');
+    var status = form.querySelector('.ps-form-status');
+    var label = btn ? btn.textContent : '';
+    var busy = false;
+    var okText = form.getAttribute('data-success') || 'Thank you. Your application has been submitted.';
+    var errText = form.getAttribute('data-error') || 'Sorry, your application could not be sent. Please try again.';
+
+    function say(msg, type) {
+      if (!status) return;
+      status.textContent = msg;
+      status.className = 'ps-form-status is-' + type;
+      status.hidden = false;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (busy) return;
+      if (!url || url.indexOf('https://formspree.io/f/') !== 0) { say(errText, 'error'); return; }
+      if (window.location.protocol === 'file:') {
+        say('Please test this form on http://127.0.0.1:5500 or your live site, not a file:// path.', 'error');
+        return;
+      }
+
+      busy = true;
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      if (status) status.hidden = true;
+
+      fetch(url, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok) {
+              var detail = (data && Array.isArray(data.errors) && data.errors.length)
+                ? data.errors.map(function (err) { return err.message; }).join(' ')
+                : (data && data.error) || '';
+              throw new Error(detail || errText);
+            }
+            return data;
+          });
+        })
+        .then(function () {
+          form.reset();
+          say(okText, 'ok');
+          setTimeout(function () { form.dispatchEvent(new Event('change', { bubbles: true })); }, 0);
+        })
+        .catch(function (err) {
+          say((err && err.message) ? err.message : errText, 'error');
+        })
+        .then(function () {
+          busy = false;
+          if (btn) { btn.disabled = false; btn.textContent = label; }
+        });
+    });
+  })();
+  </script>
 </body>
 </html>
