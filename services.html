@@ -9,6 +9,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link rel="preconnect" href="https://i.ytimg.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/shared.css">
@@ -20,8 +22,8 @@
        ═══════════════════════════════════════════════ */
     :root {
       --ps-orange: #E67E22;
-      --ps-orange-dk: #C25E0A;   /* large orange text on paper */
-      --ps-orange-ink: #A94F0B;  /* small orange text on paper */
+      --ps-orange-dk: #C25E0A;
+      --ps-orange-ink: #A94F0B;
       --ps-navy: #0A1428;
       --ps-navy-deep: #06101D;
       --ps-slate: #34495E;
@@ -62,18 +64,6 @@
        SHARED PIECES
        ═══════════════════════════════════════════════ */
     .svc-wrap { max-width: 1320px; margin: 0 auto; }
-
-    .svc-eyebrow {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ps-orange);
-      display: block;
-      margin-bottom: 1.25rem;
-    }
-    .svc-eyebrow--ink { color: var(--ps-orange-ink); }
 
     .svc-title {
       font-family: 'Fraunces', serif;
@@ -118,6 +108,119 @@
     }
     .svc-media > video.is-ready { opacity: 1; }
 
+    /* ── Hybrid YouTube Background + Interactive Player ── */
+    .svc-yt-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .svc-yt-wrap iframe.svc-yt {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 116%;
+      height: 104%;
+      transform: translate(-50%, -50%);
+      border: 0;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+    .svc-yt-wrap iframe.svc-yt.is-ready { opacity: 1; }
+
+    .svc-yt-hit {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      display: none;
+    }
+    .svc-media.is-yt-ready .svc-yt-hit { display: block; }
+
+    .svc-yt-ui {
+      position: absolute;
+      right: 0.85rem;
+      bottom: 0.85rem;
+      z-index: 4;
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem;
+      border-radius: 999px;
+      background: rgba(6, 16, 29, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .svc-media.is-yt-ready .svc-yt-ui { display: inline-flex; }
+    .svc-media.is-yt-ready:hover .svc-yt-ui,
+    .svc-media.is-yt-ready:focus-within .svc-yt-ui,
+    .svc-media.is-yt-ready.is-yt-paused .svc-yt-ui {
+      opacity: 1;
+      transform: none;
+    }
+    @media (pointer: coarse) {
+      .svc-media.is-yt-ready .svc-yt-ui {
+        opacity: 0.92;
+        transform: none;
+      }
+    }
+
+    .svc-yt-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .svc-yt-btn:hover,
+    .svc-yt-btn:focus-visible {
+      background: var(--ps-orange);
+      color: #fff;
+      outline: none;
+    }
+    .svc-yt-btn svg { width: 16px; height: 16px; display: block; }
+
+    .svc-yt-msg {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      font: 500 0.95rem/1.5 'Inter', sans-serif;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(10, 20, 40, 0.72);
+    }
+
+    .svc-media:fullscreen,
+    .svc-media:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+      border-radius: 0;
+    }
+    .svc-media:fullscreen .svc-yt-wrap iframe.svc-yt,
+    .svc-media:-webkit-full-screen .svc-yt-wrap iframe.svc-yt {
+      width: 100%;
+      height: 100%;
+    }
 
     /* ── Diagrams (animated SVG, drawn once when in view) ── */
     .js .svc-media--dg::before { display: none; }
@@ -151,7 +254,6 @@
     @keyframes dgPulse { 0% { opacity: 0.8; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
     .svc-panel .dg-box, .svc-row .dg-box { padding: 5%; }
 
-
     /* ═══════════════════════════════════════════════
        ENTRANCES (one time, opacity + transform)
        ═══════════════════════════════════════════════ */
@@ -169,9 +271,7 @@
     .js .rv[data-d="3"] { transition-delay: 0.45s; }
 
     /* ═══════════════════════════════════════════════
-       SECTION TO SECTION: each section scales up and rises
-       into place while the one before it shrinks away.
-       Scroll driven where supported, timed fallback elsewhere.
+       SECTION TO SECTION
        ═══════════════════════════════════════════════ */
     .js .sec {
       transform-origin: 50% 0;
@@ -202,7 +302,7 @@
       }
       @keyframes secLeave {
         exit 0%   { transform: none; opacity: 1; }
-        exit 100% { transform: translateY(-4vh) scale(0.92); opacity: 0.3; }
+        exit 100%  { transform: translateY(-4vh) scale(0.92); opacity: 0.3; }
       }
     }
 
@@ -237,7 +337,6 @@
     }
     .svc-hero__bg > video { opacity: 0; transition: opacity 1.2s ease; }
     .svc-hero__bg > video.is-ready { opacity: 1; }
-    /* Dark scrim keeps every line of text readable over any frame */
     .svc-hero__bg::after {
       content: "";
       position: absolute;
@@ -267,12 +366,10 @@
     .svc-line:nth-child(3) > span { animation-delay: 0.24s; }
     @keyframes svcLineUp { to { transform: translateY(0); } }
 
-    .svc-hero__copy .svc-eyebrow,
     .svc-hero__copy .svc-lead {
       opacity: 0;
-      animation: svcFade 0.9s ease 0.5s forwards;
+      animation: svcFade 0.9s ease 0.55s forwards;
     }
-    .svc-hero__copy .svc-lead { animation-delay: 0.7s; }
     @keyframes svcFade { to { opacity: 1; } }
 
     /* ═══════════════════════════════════════════════
@@ -359,8 +456,6 @@
       margin: 0;
     }
 
-    /* Cards: each one swings and rises into place as it slides into view.
-       Scroll driven along the strip where supported, staggered fly-in elsewhere. */
     @supports (animation-timeline: view()) {
       .js .svc-panel {
         animation: cardFlow linear both;
@@ -419,30 +514,81 @@
     }
 
     /* ═══════════════════════════════════════════════
-       04. WHY PARTNER
+       04. WHY PARTNER WITH PRIMESTRATEGY (Editorial Layout)
        ═══════════════════════════════════════════════ */
     .svc-why {
       background: var(--ps-navy-deep);
       padding: 8rem 5vw;
     }
-    .svc-why .svc-lead { color: rgba(255, 255, 255, 0.88); }
+
+    .svc-why__head {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding-bottom: 3.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .svc-why__title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.45rem, 5.4vw, 4.6rem);
+      line-height: 1.06;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin: 0;
+    }
+    .svc-why__title em {
+      color: var(--ps-orange);
+      font-style: italic;
+    }
+
+    .svc-why__copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .svc-why__sub {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      line-height: 1.25;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--ps-orange);
+      margin: 0 0 1rem;
+    }
+
+    .svc-why .svc-lead {
+      color: rgba(255, 255, 255, 0.88);
+      max-width: none;
+    }
 
     .svc-why__grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 3.5rem;
-      margin-top: 5rem;
+      gap: 1.5rem;
+      margin-top: 3.5rem;
     }
-    .svc-why__icon {
-      width: 56px;
-      height: 56px;
-      color: var(--ps-orange);
-      display: block;
-      margin-bottom: 1.5rem;
+
+    .svc-why__item {
+      background: #0A1428;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      padding: clamp(1.75rem, 3.2vw, 2.75rem);
+      transition: border-color 0.3s ease, transform 0.35s var(--svc-ease);
     }
+
+    @media (hover: hover) {
+      .svc-why__item:hover {
+        border-color: rgba(255, 255, 255, 0.22);
+        transform: translateY(-3px);
+      }
+    }
+
     .svc-why__item h4 {
       font-family: 'Fraunces', serif;
-      font-size: 1.55rem;
+      font-size: clamp(1.45rem, 2.1vw, 1.8rem);
       line-height: 1.25;
       font-weight: 600;
       color: #fff;
@@ -450,16 +596,25 @@
     }
     .svc-why__item p {
       font-family: 'Inter', sans-serif;
-      font-size: 1.12rem;
-      line-height: 1.75;
-      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.1rem;
+      line-height: 1.78;
+      color: rgba(255, 255, 255, 0.86);
       margin: 0;
     }
-    @media (min-width: 700px) {
-      .svc-why__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem 3rem; }
+
+    @media (min-width: 768px) {
+      .svc-why__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+      }
     }
-    @media (min-width: 1200px) {
-      .svc-why__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3rem; }
+
+    @media (min-width: 1000px) {
+      .svc-why__head {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(2.5rem, 5vw, 5rem);
+        align-items: end;
+      }
     }
 
     /* ═══════════════════════════════════════════════
@@ -523,7 +678,6 @@
         background: linear-gradient(180deg, rgba(6, 16, 29, 0.78) 0%, rgba(6, 16, 29, 0.9) 45%, rgba(6, 16, 29, 0.96) 100%);
       }
       .svc-lead { font-size: 1.1rem; line-height: 1.7; }
-      .svc-eyebrow { font-size: 0.75rem; letter-spacing: 0.13em; }
 
       .svc-core { padding: 5rem 0; }
       .svc-core__head { flex-direction: column; align-items: flex-start; gap: 1.5rem; margin-bottom: 1.5rem; }
@@ -536,8 +690,14 @@
 
       .svc-spec, .svc-why { padding: 5rem 1.25rem; }
       .svc-row p { font-size: 1.1rem; }
-      .svc-why__grid { margin-top: 3rem; gap: 3rem; }
-      .svc-why__item p { font-size: 1.08rem; }
+
+      .svc-why__head { gap: 1.25rem; padding-bottom: 2.25rem; }
+      .svc-why__title { font-size: clamp(2.15rem, 8.8vw, 2.9rem); line-height: 1.08; }
+      .svc-why__sub { font-size: clamp(1.25rem, 5vw, 1.5rem); margin-bottom: 0.75rem; }
+      .svc-why__grid { margin-top: 2.25rem; gap: 1.25rem; }
+      .svc-why__item { padding: 1.5rem; }
+      .svc-why__item h4 { font-size: 1.35rem; margin-bottom: 0.65rem; }
+      .svc-why__item p { font-size: 1.04rem; line-height: 1.68; }
 
       .svc-close { padding: 6rem 1.25rem 8rem; }
       .svc-btn { width: 100%; max-width: 360px; padding: 1.1rem 1.5rem; }
@@ -549,7 +709,6 @@
       .js .sec, .js .sec-first { opacity: 1; transform: none; transition: none; animation: none; }
       .js .svc-panel, .js .svc-panel.rc { opacity: 1; transform: none; transition: none; animation: none; }
       .svc-line > span { transform: none; animation: none; }
-      .svc-hero__copy .svc-eyebrow,
       .svc-hero__copy .svc-lead { opacity: 1; animation: none; }
       .dg .dl { stroke-dashoffset: 0; }
       .dg .pop { opacity: 1; transform: none; }
@@ -557,10 +716,6 @@
       .dg .fd { opacity: 1; }
       .dg .pulse { display: none; }
     }
-
-    /* If the nav text is hard to read over the light section, uncomment this:
-    .ps-nav { background: rgba(6, 16, 29, 0.94); }
-    */
   </style>
 </head>
 
@@ -617,7 +772,6 @@
         <video id="heroVideo" muted loop playsinline preload="auto"></video>
       </div>
       <div class="svc-wrap svc-hero__copy">
-        <span class="svc-eyebrow">Our Services</span>
         <h1 class="svc-title">
           <span class="svc-line"><span>Insights.</span></span>
           <span class="svc-line"><span>Strategy.</span></span>
@@ -699,9 +853,8 @@
     <!-- 03. SPECIALIZED SOLUTIONS -->
     <section class="svc-spec sec" id="specialized">
       <div class="svc-wrap">
-        <span class="svc-eyebrow svc-eyebrow--ink rv">Specialized Business Solutions</span>
-        <h2 class="svc-title svc-title--ink rv" data-d="1">Strategic partnerships for technology and <em>real estate</em>.</h2>
-        <p class="svc-lead rv" data-d="2">
+        <h2 class="svc-title svc-title--ink rv">Strategic partnerships for technology and <em>real estate</em>.</h2>
+        <p class="svc-lead rv" data-d="1">
           Beyond our core consulting services, we connect organizations and individuals with specialized business solutions through our strategic partnerships, providing access to expertise in technology, real estate, and related sectors.
         </p>
 
@@ -718,9 +871,22 @@
           </article>
 
           <article class="svc-row svc-row--rev rv rv--r">
-            <div class="svc-media" aria-hidden="true">
-              <img src="images/services/spec-real-estate.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-              <video muted loop playsinline preload="none" data-video data-src="images/services/spec-real-estate.mp4" data-src-mobile="images/services/spec-real-estate-mobile.mp4"></video>
+            <!-- PASTE YOUR FULL YOUTUBE URL OR 11-CHAR VIDEO ID INTO data-yt-id BELOW -->
+            <div class="svc-media" data-yt-id="https://youtu.be/vJlmnCnwPjk?si=7kihKl0rZAiTU_5a">
+              <img src="images/services/spec-real-estate.jpg" alt="Casa Premier Prime Villas real estate development preview" loading="lazy" decoding="async" data-yt-poster>
+              <div class="svc-yt-wrap" data-yt-slot></div>
+              <button class="svc-yt-hit" type="button" aria-label="Play or pause real estate video"></button>
+              <div class="svc-yt-ui">
+                <button class="svc-yt-btn" type="button" data-yt-play aria-label="Pause video" title="Play / Pause">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                </button>
+                <button class="svc-yt-btn" type="button" data-yt-mute aria-label="Unmute video" title="Mute / Unmute">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </button>
+                <button class="svc-yt-btn" type="button" data-yt-fs aria-label="Fullscreen" title="Fullscreen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+              </div>
             </div>
             <div>
               <h3>Real Estate &amp; Property Advisory</h3>
@@ -734,61 +900,33 @@
     <!-- 04. WHY PARTNER WITH PRIMESTRATEGY -->
     <section class="svc-why sec">
       <div class="svc-wrap">
-        <span class="svc-eyebrow rv">Why Partner With PrimeStrategy?</span>
-        <h2 class="svc-title rv" data-d="1">Your Business. Our <em>Commitment</em>.</h2>
-        <p class="svc-lead rv" data-d="2">
-          We believe every organization faces unique challenges and opportunities. Our approach focuses on understanding our clients' needs and providing practical solutions that create meaningful business value.
-        </p>
+        <div class="svc-why__head">
+          <h2 class="svc-why__title rv">Why Partner With <em>PrimeStrategy?</em></h2>
+          <div class="svc-why__copy rv" data-d="1">
+            <p class="svc-why__sub">Your Business. Our Commitment.</p>
+            <p class="svc-lead">
+              We believe every organization faces unique challenges and opportunities. Our approach focuses on understanding our clients' needs and providing practical solutions that create meaningful business value.
+            </p>
+          </div>
+        </div>
 
         <div class="svc-why__grid">
           <div class="svc-why__item rv">
-            <svg class="svc-why__icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="42" cy="42" r="24" />
-              <path d="M58 58 L82 82" />
-              <path d="M32 42 L52 42" />
-              <path d="M42 32 L42 52" />
-              <path d="M28 28 L20 20" />
-              <path d="M56 28 L64 20" />
-            </svg>
             <h4>Research Driven Approach</h4>
             <p>Our recommendations are informed by credible research, data, and practical industry insights to support confident business decisions.</p>
           </div>
 
           <div class="svc-why__item rv" data-d="1">
-            <svg class="svc-why__icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 30 L40 30 C40 20 60 20 60 30 L80 30 L80 60 L60 60 C60 70 40 70 40 60 L20 60 Z" />
-              <path d="M20 65 L20 85 L50 85 L50 65 Z" />
-              <path d="M55 65 L80 65 L80 85 L55 85" />
-            </svg>
             <h4>Practical Business Solutions</h4>
             <p>We go beyond identifying challenges to developing strategies and solutions that organizations can implement to improve performance.</p>
           </div>
 
           <div class="svc-why__item rv" data-d="2">
-            <svg class="svc-why__icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="50" cy="50" r="32" />
-              <ellipse cx="50" cy="50" rx="16" ry="32" />
-              <path d="M18 50 L82 50" />
-              <path d="M25 30 Q50 40 75 30" />
-              <path d="M25 70 Q50 60 75 70" />
-              <path d="M40 20 Q50 50 40 80" />
-            </svg>
             <h4>Industry Experience</h4>
             <p>Our experience working across different industries enables us to understand diverse business environments and provide solutions suited to each client's needs.</p>
           </div>
 
           <div class="svc-why__item rv" data-d="3">
-            <svg class="svc-why__icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="50" cy="50" r="30" />
-              <circle cx="50" cy="50" r="18" />
-              <circle cx="50" cy="50" r="6" fill="currentColor" />
-              <path d="M50 10 L50 20" />
-              <path d="M50 80 L50 90" />
-              <path d="M10 50 L20 50" />
-              <path d="M80 50 L90 50" />
-              <path d="M72 28 L65 35" />
-              <path d="M35 65 L28 72" />
-            </svg>
             <h4>Commitment to Results</h4>
             <p>We work closely with clients to understand their objectives, address their challenges, and deliver solutions that support measurable business outcomes.</p>
           </div>
@@ -896,7 +1034,6 @@
     next.addEventListener('click', function () { go(1); });
     readStrip();
 
-    /* Links like services.html#data-analytics bring the right panel into view */
     function showHash() {
       var id = decodeURIComponent((location.hash || '').slice(1));
       if (!id) return;
@@ -907,11 +1044,11 @@
     window.addEventListener('load', function () { setTimeout(showHash, 60); });
     window.addEventListener('hashchange', showHash);
 
-    /* ── Hero video: starts at once, loops, tries the likely file names ── */
+    /* ── Hero video ── */
     var hv = document.getElementById('heroVideo');
     if (hv) {
       var names = phone
-        ? ['hero-loop-mobile.mp4']                                   /* phones: a light file only */
+        ? ['hero-loop-mobile.mp4']
         : ['hero-loop.mp4', 'hero-map-wall-wide.mp4', 'hero-map-wall.mp4'];
       if (reduce || saver) names = [];
       var n = 0;
@@ -935,18 +1072,17 @@
       }
     }
 
-    /* ── Other videos: load near view, play only when mostly visible.
-       Phones play only videos that have a light data-src-mobile file. ── */
+    /* ── Other MP4 videos ── */
     var videos = [].slice.call(document.querySelectorAll('video[data-video]'));
     function dropVideo(v) { if (v.parentNode) v.parentNode.removeChild(v); }
 
     if (reduce || saver || !hasIO) {
-      videos.forEach(dropVideo);               /* keep the still image */
+      videos.forEach(dropVideo);
       videos = [];
     } else if (phone) {
       videos = videos.filter(function (v) {
         if (v.hasAttribute('data-src-mobile')) return true;
-        dropVideo(v);                          /* no light file: keep the still */
+        dropVideo(v);
         return false;
       });
     }
@@ -973,6 +1109,230 @@
         v.addEventListener('playing', function () { v.classList.add('is-ready'); });
         vIO.observe(v);
       });
+    }
+
+    /* ── Hybrid YouTube Background + Interactive Player ── */
+    var ICON_PLAY  = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+    var ICON_MUTED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+    var ICON_SOUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+
+    function parseYtId(val) {
+      if (!val) return '';
+      val = val.trim();
+      if (val === 'YOUR_YOUTUBE_VIDEO_ID') return '';
+      if (/^[a-zA-Z0-9_-]{11}$/.test(val)) return val;
+      var m = val.match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+
+    var ytBoxes = [].slice.call(document.querySelectorAll('[data-yt-id]'));
+    if (ytBoxes.length) {
+      var ytApiLoading = false;
+      var ytQueue = [];
+
+      function loadYtApi(cb) {
+        if (window.YT && window.YT.Player) { cb(); return; }
+        ytQueue.push(cb);
+        if (ytApiLoading) return;
+        ytApiLoading = true;
+        var prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          if (typeof prevReady === 'function') prevReady();
+          ytQueue.forEach(function (fn) { fn(); });
+          ytQueue = [];
+        };
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+
+      function initYtBox(box) {
+        if (box._ytInit) return;
+        box._ytInit = true;
+
+        var vidId  = parseYtId(box.getAttribute('data-yt-id'));
+        var poster = box.querySelector('[data-yt-poster]');
+        var slot   = box.querySelector('[data-yt-slot]');
+
+        if (!vidId) {
+          var notice = document.createElement('div');
+          notice.className = 'svc-yt-msg';
+          notice.textContent = 'Add your YouTube URL or Video ID to data-yt-id="...".';
+          box.appendChild(notice);
+          return;
+        }
+
+        if (poster) {
+          poster.addEventListener('error', function () {
+            if (!poster._ytThumbTried) {
+              poster._ytThumbTried = true;
+              poster.src = 'https://i.ytimg.com/vi/' + vidId + '/hqdefault.jpg';
+            } else {
+              poster.remove();
+            }
+          });
+          if (poster.complete && poster.naturalWidth === 0) {
+            poster._ytThumbTried = true;
+            poster.src = 'https://i.ytimg.com/vi/' + vidId + '/hqdefault.jpg';
+          }
+        }
+
+        var hitBtn  = box.querySelector('.svc-yt-hit');
+        var playBtn = box.querySelector('[data-yt-play]');
+        var muteBtn = box.querySelector('[data-yt-mute]');
+        var fsBtn   = box.querySelector('[data-yt-fs]');
+
+        var auto = (!reduce && !saver) ? 1 : 0;
+        var params =
+          'autoplay=' + auto +
+          '&mute=1' +
+          '&controls=0' +
+          '&loop=1' +
+          '&playlist=' + vidId +
+          '&playsinline=1' +
+          '&rel=0' +
+          '&modestbranding=1' +
+          '&iv_load_policy=3' +
+          '&fs=0' +
+          '&disablekb=1' +
+          '&enablejsapi=1';
+
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          params += '&origin=' + encodeURIComponent(window.location.origin);
+        }
+
+        var iframe = document.createElement('iframe');
+        iframe.className = 'svc-yt';
+        iframe.id = 'yt-player-' + vidId + '-' + Math.floor(Math.random() * 10000);
+        iframe.src = 'https://www.youtube.com/embed/' + vidId + '?' + params;
+        iframe.title = 'Real Estate Video';
+        iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.allowFullscreen = true;
+        slot.appendChild(iframe);
+
+        var isMuted = true;
+
+        function revealPlayer() {
+          iframe.classList.add('is-ready');
+          box.classList.add('is-yt-ready');
+        }
+
+        iframe.addEventListener('load', function () {
+          setTimeout(revealPlayer, 400);
+        });
+
+        function updatePlayUI(playing) {
+          box.classList.toggle('is-yt-paused', !playing);
+          if (playBtn) {
+            playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+            playBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+          }
+        }
+
+        function updateMuteUI(muted) {
+          isMuted = muted;
+          if (muteBtn) {
+            muteBtn.innerHTML = muted ? ICON_MUTED : ICON_SOUND;
+            muteBtn.setAttribute('aria-label', muted ? 'Unmute video' : 'Mute video');
+          }
+        }
+
+        loadYtApi(function () {
+          var player = new YT.Player(iframe.id, {
+            events: {
+              onReady: function (e) {
+                box._ytPlayer = e.target;
+                revealPlayer();
+                if (auto && box._ytVisible && !box._userPaused) {
+                  e.target.mute();
+                  e.target.playVideo();
+                }
+              },
+              onStateChange: function (e) {
+                if (e.data === YT.PlayerState.PLAYING) {
+                  revealPlayer();
+                  updatePlayUI(true);
+                } else if (e.data === YT.PlayerState.PAUSED) {
+                  updatePlayUI(false);
+                } else if (e.data === YT.PlayerState.ENDED) {
+                  e.target.playVideo();
+                }
+              }
+            }
+          });
+          box._ytPlayer = player;
+        });
+
+        function togglePlay() {
+          if (!box._ytPlayer || typeof box._ytPlayer.getPlayerState !== 'function') return;
+          if (box._ytPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+            box._userPaused = true;
+            box._ytPlayer.pauseVideo();
+          } else {
+            box._userPaused = false;
+            box._ytPlayer.playVideo();
+          }
+        }
+
+        function toggleMute() {
+          if (!box._ytPlayer || typeof box._ytPlayer.mute !== 'function') return;
+          if (isMuted) {
+            box._ytPlayer.unMute();
+            box._ytPlayer.setVolume(100);
+            updateMuteUI(false);
+          } else {
+            box._ytPlayer.mute();
+            updateMuteUI(true);
+          }
+        }
+
+        function toggleFullscreen() {
+          if (document.fullscreenElement || document.webkitFullscreenElement) {
+            if (document.exitFullscreen) document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          } else {
+            if (box.requestFullscreen) box.requestFullscreen();
+            else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+          }
+        }
+
+        if (hitBtn)  hitBtn.addEventListener('click', togglePlay);
+        if (playBtn) playBtn.addEventListener('click', togglePlay);
+        if (muteBtn) muteBtn.addEventListener('click', toggleMute);
+        if (fsBtn)   fsBtn.addEventListener('click', toggleFullscreen);
+      }
+
+      if (hasIO) {
+        var ytPreIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            ytPreIO.unobserve(e.target);
+            initYtBox(e.target);
+          });
+        }, { rootMargin: '600px 0px' });
+
+        var ytPlayIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            var box = e.target;
+            box._ytVisible = e.isIntersecting;
+            if (!box._ytPlayer || typeof box._ytPlayer.playVideo !== 'function') return;
+            if (e.isIntersecting) {
+              if (!reduce && !saver && !box._userPaused) box._ytPlayer.playVideo();
+            } else {
+              box._ytPlayer.pauseVideo();
+            }
+          });
+        }, { threshold: 0.2 });
+
+        ytBoxes.forEach(function (box) {
+          ytPreIO.observe(box);
+          ytPlayIO.observe(box);
+        });
+      } else {
+        ytBoxes.forEach(initYtBox);
+      }
     }
 
     /* ── Progress bar: one rAF loop, reads then writes, transform only ── */

@@ -7,11 +7,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/shared.css">
   <link rel="stylesheet" href="css/page.css">
-  
+
   <style>
     :root {
       --ps-orange: #E67E22;
@@ -35,7 +35,6 @@
     .ct-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); min-height: 88vh; background: var(--ct-navy); }
     .ct-hero__text { display: flex; flex-direction: column; justify-content: center; padding: calc(var(--ct-nav-h) + 2.5rem) var(--ct-pad) 3.5rem; }
     .ct-hero__copy { max-width: 42rem; }
-    .ct-main .ct-eyebrow { display: block; margin-bottom: 1.1rem; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ps-orange); }
     .ct-main .ct-title { margin-bottom: 1.6rem; font-family: 'Fraunces', serif; font-size: clamp(2.7rem, 5.4vw, 5rem); line-height: 1.05; font-weight: 700; color: #F4F7FB; }
     .ct-title em { font-style: italic; color: var(--ps-orange); }
     .ct-main .ct-lead { font-size: clamp(1.1rem, 1.35vw, 1.25rem); line-height: 1.75; color: var(--ct-soft); }
@@ -43,42 +42,56 @@
     .ct-media { position: relative; overflow: hidden; }
     .ct-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
     .ct-hero__media { background: var(--ct-mid); }
-    .ct-form-media { background: var(--ps-blue); }
 
-    /* Contact blocks */
-    .ct-details { display: grid; grid-template-columns: 0.9fr 1.12fr 1.12fr 1fr; }
-    .ct-block { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 17rem; padding: 3rem clamp(1.4rem, 2.4vw, 2.75rem); }
-    .ct-block--phone { background: var(--ps-orange); color: var(--ct-navy); }
-    .ct-block--email { background: var(--ps-blue); color: #fff; }
-    .ct-block--web { background: var(--ct-pale); color: var(--ct-navy); }
-    .ct-block--place { background: var(--ct-mid); color: #fff; }
-    .ct-icon { width: 44px; height: 44px; margin-bottom: auto; flex-shrink: 0; transition: transform 0.35s var(--ct-ease); }
-    .ct-block--email .ct-icon, .ct-block--place .ct-icon { color: #F29A45; }
-    .ct-block:hover .ct-icon { transform: translateY(-6px); }
-    .ct-main .ct-block h2 { margin: 2rem 0 0.7rem; font-family: 'Inter', sans-serif; font-size: 0.95rem; line-height: 1.3; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: inherit; }
-    .ct-block__body { width: 100%; min-height: 5.8rem; }
-    .ct-main .ct-block a, .ct-main .ct-block p { display: block; font-size: clamp(1.02rem, 1.25vw, 1.25rem); line-height: 1.55; font-weight: 600; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
-    .ct-main .ct-block--phone a { width: fit-content; padding: 0.2rem 0; font-size: clamp(1.5rem, 1.9vw, 1.9rem); line-height: 1.35; font-weight: 700; }
-    .ct-main .ct-block a:hover { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
-    .ct-stretch::after { content: ""; position: absolute; inset: 0; }
-    .ct-block a:focus-visible { outline: none; text-decoration: underline; }
-    .ct-block--phone a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-    .ct-stretch:focus-visible::after { outline: 3px solid currentColor; outline-offset: -8px; }
+    /* Photo band, details and form card */
+    .ct-contact { background: #EEF2F6; }
+    .ct-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); column-gap: clamp(2.5rem, 6vw, 6rem); align-items: start; max-width: 1440px; margin: 0 auto; padding: clamp(4.5rem, 8vw, 7rem) var(--ct-pad); }
 
-    /* Form */
-    .ct-connect { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); background: var(--ct-sheet); }
-    .ct-form-media { min-height: 30rem; }
-    .ct-form-media img { object-position: 25% 50%; }
-    .ct-form-wrapper { display: flex; align-items: center; padding: clamp(4rem, 8vw, 7.5rem) var(--ct-pad); }
-    .ct-form { width: 100%; max-width: 46rem; margin: 0 auto; }
+    /* Contact details: icon tile + label + value */
+    .ct-info { align-self: center; }
+    .ct-row { margin-bottom: clamp(2rem, 3.4vw, 2.75rem); }
+    .ct-row:last-child { margin-bottom: 0; }
+    .ct-rowcard { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(1.25rem, 2vw, 1.75rem); align-items: start; padding: 0; }
+    .ct-tile { display: grid; place-items: center; width: 3.1rem; height: 3.1rem; margin-top: 0.1rem; color: var(--ct-navy); transition: color 0.35s ease, transform 0.5s var(--ct-ease); }
+    .ct-tile svg { width: 40px; height: 40px; }
+    .ct-rowcard:hover .ct-tile, .ct-rowcard:focus-within .ct-tile { color: var(--ps-orange); transform: rotate(-4deg) scale(1.04); }
+    .ct-main .ct-row h2 { margin-bottom: 0.5rem; font-family: 'Manrope', 'Inter', sans-serif; font-size: 0.78rem; line-height: 1.3; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ps-blue); }
+    .ct-main .ct-row__body a, .ct-main .ct-row__body p { position: relative; display: block; width: fit-content; max-width: 100%; padding: 0.15rem 0; font-family: 'Manrope', 'Inter', sans-serif; font-size: clamp(1.05rem, 1.4vw, 1.3rem); line-height: 1.5; font-weight: 600; letter-spacing: 0.005em; color: var(--ct-navy); text-decoration: none; overflow-wrap: anywhere; }
+    .ct-main .ct-row__body a.ct-num { font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.55; font-weight: 700; letter-spacing: 0.04em; font-variant-numeric: tabular-nums lining-nums; }
+    .ct-main .ct-row__body a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ps-orange); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s var(--ct-ease); }
+    .ct-main .ct-row__body a:hover::after, .ct-main .ct-row__body a:focus-visible::after { transform: scaleX(1); }
+    .ct-main .ct-row__body a:focus-visible { outline: 3px solid var(--ct-navy); outline-offset: 4px; }
+
+    /* Form card */
+    .ct-formcol { padding: clamp(1.75rem, 4vw, 3rem); background: #fff; border: 1px solid rgba(10, 20, 40, 0.08); border-radius: 8px; box-shadow: 0 24px 60px rgba(10, 20, 40, 0.1); }
+    .ct-form { width: 100%; }
     .ct-form-row { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; }
-    .ct-form-group { display: flex; flex-direction: column; min-width: 0; margin-bottom: 1.5rem; }
-    .ct-main .ct-form-group label { margin: 0 0 0.6rem; font-size: 1.02rem; font-weight: 700; color: var(--ct-navy); }
-    .ct-main .ct-form-group input, .ct-main .ct-form-group textarea { width: 100%; min-height: 3.75rem; padding: 1rem 1.1rem; font-family: 'Inter', sans-serif; font-size: 1.1rem; color: var(--ct-navy); background: #F6F8FB; border: 2px solid #B4C0D2; border-radius: 0; outline: none; -webkit-appearance: none; appearance: none; transition: border-color 0.25s ease, background-color 0.25s ease; }
-    .ct-main .ct-form-group textarea { min-height: 11rem; line-height: 1.6; resize: vertical; }
-    .ct-main .ct-form-group input:focus, .ct-main .ct-form-group textarea:focus { border-color: var(--ct-navy); background: #fff; }
-    .ct-main .ct-submit-btn { width: 100%; min-height: 4.1rem; margin-top: 0.4rem; padding: 1.1rem 2rem; font-family: 'Inter', sans-serif; font-size: 1.15rem; font-weight: 700; color: #fff; background: var(--ct-navy); border: 0; border-radius: 0; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ct-ease); }
+    .ct-form-group { position: relative; display: flex; flex-direction: column; min-width: 0; margin-bottom: 1.25rem; }
+    .ct-main .ct-form-group label { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 700; color: var(--ct-navy); }
+    .ct-ico { position: absolute; left: 1rem; bottom: 1.4rem; z-index: 1; width: 20px; height: 20px; color: #5A6B85; pointer-events: none; transition: color 0.3s ease; }
+    .ct-ico--top { display: none; }
+    .ct-form-group:focus-within .ct-ico { color: var(--ct-navy); }
+    .ct-main .ct-form-group input, .ct-main .ct-form-group textarea {
+      width: 100%; min-height: 3.8rem; padding: 0.9rem 1rem 0.9rem 3.1rem;
+      font-family: 'Inter', sans-serif; font-size: 1.1rem; line-height: 1.4; color: var(--ct-navy);
+      background: #F3F6FA; border: 1px solid #C9D3E0; border-radius: 6px; outline: none;
+      -webkit-appearance: none; appearance: none;
+      transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .ct-main .ct-form-group textarea { min-height: 9.5rem; line-height: 1.6; resize: vertical; }
+    .ct-main .ct-form-group input:focus, .ct-main .ct-form-group textarea:focus { border-color: var(--ct-navy); background: #fff; box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.28); }
+    .ct-main .ct-form-group input:-webkit-autofill { -webkit-box-shadow: 0 0 0 100px #F3F6FA inset; -webkit-text-fill-color: #0A1428; }
+
+    /* floating labels (when scripts run) */
+    .js .ct-ico--top { display: block; top: 1.3rem; bottom: auto; }
+    .js .ct-main .ct-form-group label { position: absolute; left: 3.1rem; right: 1rem; top: 1.15rem; z-index: 1; margin: 0; font-size: 1.05rem; line-height: 1.3; font-weight: 500; color: #4A5772; transform-origin: 0 0; pointer-events: none; transition: transform 0.3s var(--ct-ease), color 0.3s ease; }
+    .js .ct-main .ct-form-group input, .js .ct-main .ct-form-group textarea { padding-top: 1.6rem; padding-bottom: 0.55rem; }
+    .js .ct-main .ct-form-group:focus-within label, .js .ct-main .ct-form-group.is-filled label { transform: translateY(-0.85rem) scale(0.78); color: var(--ct-navy); }
+
+    .ct-main .ct-submit-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.8rem; width: 100%; min-height: 4rem; margin-top: 0.5rem; padding: 1.1rem 2rem; font-family: 'Inter', sans-serif; font-size: 1.1rem; font-weight: 700; color: #fff; background: var(--ct-navy); border: 0; border-radius: 6px; cursor: pointer; transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ct-ease); }
+    .ct-main .ct-submit-btn::after { content: "\2192"; display: inline-block; transition: transform 0.35s var(--ct-ease); }
     .ct-main .ct-submit-btn:hover { background: var(--ps-orange); color: var(--ct-navy); transform: translateY(-2px); }
+    .ct-main .ct-submit-btn:hover::after { transform: translateX(5px); }
     .ct-main .ct-submit-btn:focus-visible { outline: 3px solid var(--ps-orange); outline-offset: 3px; }
     .ct-main .ct-submit-btn:disabled { opacity: 0.7; cursor: wait; transform: none; }
 
@@ -92,12 +105,17 @@
     .ct-fx .ct-media img { transform: scale(1.12); }
     .ct-fx .is-in .ct-rise { opacity: 1; transform: none; transition: opacity 0.8s ease var(--d, 0s), transform 0.9s var(--ct-ease) var(--d, 0s); }
     .ct-fx .ct-media.is-in img { transform: none; transition: transform 1.8s var(--ct-ease); }
-    .ct-fx .ct-block { opacity: 0; transform: translateY(48px); }
-    .ct-fx .ct-block.is-in { opacity: 1; transform: none; transition: opacity 0.7s ease var(--d, 0s), transform 0.85s var(--ct-ease) var(--d, 0s); }
 
-    @media (max-width: 1199px) {
-      .ct-details { grid-template-columns: 1fr 1fr; }
-      .ct-block { min-height: 15rem; }
+    /* icons are drawn in as their card appears */
+    @keyframes ctInk { 0% { stroke-dashoffset: 1; opacity: 0; } 2% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+    .ct-fx .ct-ink { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+    .ct-fx .is-in .ct-ink { animation: ctInk 1.2s var(--ct-ease) forwards; animation-delay: calc(var(--d, 0s) + 0.3s); }
+    .ct-fx .is-in .ct-ink:nth-child(2) { animation-delay: calc(var(--d, 0s) + 0.5s); }
+    .ct-fx .is-in .ct-ink:nth-child(3) { animation-delay: calc(var(--d, 0s) + 0.65s); }
+    .ct-fx .is-in .ct-ink:nth-child(n+4) { animation-delay: calc(var(--d, 0s) + 0.8s); }
+
+    @media (max-width: 1100px) {
+      .ct-form-row { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 900px) {
@@ -105,20 +123,14 @@
       .ct-hero__text { padding-top: calc(var(--ct-nav-h) + 3rem); padding-bottom: 3.25rem; }
       .ct-hero__media { aspect-ratio: 4 / 3; }
       .ct-hero__media img { object-position: 50% 100%; }
-      .ct-form-media img { object-position: 50% 75%; }
-      .ct-connect { grid-template-columns: minmax(0, 1fr); }
-      .ct-form-media { min-height: 0; aspect-ratio: 4 / 3; }
-      .ct-form-wrapper { padding-top: 3.5rem; padding-bottom: 5.5rem; }
+      .ct-grid { grid-template-columns: minmax(0, 1fr); row-gap: 3rem; padding-top: 3.5rem; padding-bottom: 5rem; }
     }
 
     @media (max-width: 599px) {
-      .ct-details, .ct-form-row { grid-template-columns: minmax(0, 1fr); }
-      .ct-block { min-height: 0; padding-top: 2.4rem; padding-bottom: 2.4rem; }
-      .ct-icon { width: 38px; height: 38px; margin-bottom: 0; }
-      .ct-main .ct-block h2 { margin-top: 1.3rem; }
-      .ct-block__body { min-height: 0; }
-      .ct-main .ct-block a, .ct-main .ct-block p { font-size: 1.15rem; }
-      .ct-main .ct-block--phone a { font-size: 1.7rem; }
+      .ct-rowcard { column-gap: 1.1rem; }
+      .ct-tile { width: 2.5rem; height: 2.5rem; }
+      .ct-tile svg { width: 34px; height: 34px; }
+      .ct-formcol { padding: 1.5rem 1.15rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -128,6 +140,7 @@
   <script>
     (function () {
       var r = document.documentElement;
+      r.classList.add('js');
       if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         r.classList.add('ct-fx');
         setTimeout(function () { if (!r.classList.contains('ct-ready')) r.classList.remove('ct-fx'); }, 3500);
@@ -184,9 +197,8 @@
     <section class="ct-hero">
       <div class="ct-hero__text" data-reveal>
         <div class="ct-hero__copy">
-          <span class="ct-eyebrow ct-rise" style="--d:0.05s">Contact Us</span>
-          <h1 class="ct-title ct-rise" style="--d:0.15s">Let's Work <em>Together</em>.</h1>
-          <p class="ct-lead ct-rise" style="--d:0.3s">
+          <h1 class="ct-title ct-rise" style="--d:0.05s">Let's Work <em>Together</em>.</h1>
+          <p class="ct-lead ct-rise" style="--d:0.2s">
               Every business challenge presents an opportunity for growth. Whether you are looking to improve performance, understand your market, explore new opportunities, or develop practical business solutions, we are ready to support you.<br><br>
               Connect with PrimeStrategy Ghana Ltd. and let's explore how we can help you achieve your business objectives.
             </p>
@@ -198,55 +210,41 @@
       </div>
     </section>
 
-    <!-- CONTACT BLOCKS -->
-    <section class="ct-details">
-        <div class="ct-block ct-block--phone" style="--d:0.00s">
-          <svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-          <h2>Phone</h2>
-          <div class="ct-block__body">
-                  <a href="tel:0593418963">0593418963</a>
-                  <a href="tel:0544020844">0544020844</a>
+    <!-- DETAILS AND FORM -->
+    <section class="ct-contact">
+      <div class="ct-grid">
+        <div class="ct-info" data-reveal>
+          <div class="ct-row ct-rise" style="--d:0s">
+            <div class="ct-rowcard">
+              <span class="ct-tile" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="ct-ink" pathLength="1" d="M9.4 4.5C7.8 4.3 5.2 5.6 4.9 7.7C4.3 14.9 10.5 25.9 20.5 27.2C22.7 27.5 26.4 25.4 26.8 23.5C27 22.5 26.6 21.6 25.7 21.1L21.4 18.8C20.5 18.4 19.6 18.6 19.1 19.4L18 21C14.9 19.8 12.2 17.1 11 14.1L12.8 13C13.6 12.4 13.9 11.5 13.5 10.6L11.3 5.8C11 5.1 10.2 4.6 9.4 4.5Z"/><path class="ct-ink" pathLength="1" d="M18.6 8.6C21.2 9 23.2 11 23.6 13.6"/><path class="ct-ink" pathLength="1" d="M18.8 4.3C23 4.8 26.7 8.3 27.3 12.5"/></svg></span>
+              <div class="ct-row__body">
+                <h2>Phone</h2>
+                <a class="ct-num" href="tel:0593418963">0593418963</a>
+                <a class="ct-num" href="tel:0544020844">0544020844</a>
+              </div>
+            </div>
+          </div>
+          <div class="ct-row ct-rise" style="--d:0.08s">
+            <div class="ct-rowcard">
+              <span class="ct-tile" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="ct-ink" pathLength="1" d="M4.4 8.3L27.3 7.6C27.6 12.8 27.7 18.6 27.5 24.1L4.2 24.7C4.1 19.2 4.2 13.6 4.4 8.3Z"/><path class="ct-ink" pathLength="1" d="M4.9 9.1L15.4 17.5C15.9 17.9 16.5 17.9 17 17.5L27 8.8"/><path class="ct-ink" pathLength="1" d="M4.6 23.9L12.6 15.6M27.2 23.8L19.6 15.8"/></svg></span>
+              <div class="ct-row__body">
+                <h2>Email</h2>
+                <a href="mailto:info@primestrategygh.com">info@primestrategygh.com</a>
+              </div>
+            </div>
+          </div>
+          <div class="ct-row ct-rise" style="--d:0.16s">
+            <div class="ct-rowcard">
+              <a class="ct-tile" href="https://maps.app.goo.gl/QUb7sgSBbgucHe3v5" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="ct-ink" pathLength="1" d="M16.1 28.1C15.5 27.5 6.9 19.9 6.8 13.3C6.7 8.4 10.8 4.6 16 4.5C21.3 4.6 25.4 8.3 25.3 13.3C25.1 19.9 16.7 27.6 16.1 28.1Z"/><path class="ct-ink" pathLength="1" d="M16.1 9.8C18.3 9.7 20 11.3 20 13.4C20 15.5 18.3 17.1 16.1 17.1C13.9 17.1 12.2 15.5 12.2 13.5C12.2 11.4 13.8 9.9 16.1 9.8Z"/></svg></a>
+              <div class="ct-row__body">
+                <h2>Location</h2>
+                <a href="https://maps.app.goo.gl/QUb7sgSBbgucHe3v5" target="_blank" rel="noopener">Adjiringanor School Junction, Accra, Ghana.</a>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="ct-block ct-block--email" style="--d:0.12s">
-          <svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-          <h2>Email</h2>
-          <div class="ct-block__body">
-                  <a class="ct-stretch" href="mailto:info@primestrategygh.com">info@primestrategygh.com</a>
-          </div>
-        </div>
-        <div class="ct-block ct-block--web" style="--d:0.24s">
-          <svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                </svg>
-          <h2>Website</h2>
-          <div class="ct-block__body">
-                  <a class="ct-stretch" href="http://www.primestrategygh.com" target="_blank" rel="noopener">www.primestrategygh.com</a>
-          </div>
-        </div>
-        <div class="ct-block ct-block--place" style="--d:0.36s">
-          <svg class="ct-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-          <h2>Location</h2>
-          <div class="ct-block__body">
-                  <p>Adjiringanor School Junction, Accra, Ghana.</p>
-          </div>
-        </div>
-    </section>
 
-    <!-- FORM -->
-    <section class="ct-connect">
-      <!-- Image 2: images/contact/ct-form.jpg -->
-      <div class="ct-media ct-form-media" data-reveal>
-        <img src="images/contact/ct-form.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()">
-      </div>
-      <div class="ct-form-wrapper" data-reveal>
+        <div class="ct-formcol" data-reveal>
             <form class="ct-form" method="POST" data-ps-form="contact" data-success="Thank you. Your message has been sent." data-error="Sorry, your message could not be sent. Please try again.">
                 <!-- Email subject line, and a hidden trap for spam bots (leave both as they are) -->
                 <input type="hidden" name="_subject" value="New message: PrimeStrategy Contact">
@@ -254,10 +252,12 @@
 
                 <div class="ct-rise ct-form-row" style="--d:0s">
                   <div class="ct-form-group">
+                    <svg class="ct-ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
                     <label for="firstName">First Name</label>
                     <input type="text" id="firstName" name="first_name" autocomplete="given-name" required>
                   </div>
                   <div class="ct-form-group">
+                    <svg class="ct-ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
                     <label for="lastName">Last Name</label>
                     <input type="text" id="lastName" name="last_name" autocomplete="family-name" required>
                   </div>
@@ -265,16 +265,19 @@
 
                 <div class="ct-rise ct-form-row" style="--d:0.08s">
                   <div class="ct-form-group">
+                    <svg class="ct-ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                     <label for="email">Email Address</label>
                     <input type="email" id="email" name="email" autocomplete="email" required>
                   </div>
                   <div class="ct-form-group">
+                    <svg class="ct-ico" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                     <label for="phone">Phone Number</label>
                     <input type="tel" id="phone" name="phone" autocomplete="tel">
                   </div>
                 </div>
 
                 <div class="ct-rise ct-form-group" style="--d:0.16s">
+                  <svg class="ct-ico ct-ico--top" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" /></svg>
                   <label for="message">Your Message</label>
                   <textarea id="message" name="message" rows="5" required></textarea>
                 </div>
@@ -282,13 +285,14 @@
                 <button type="submit" class="ct-rise ct-submit-btn" style="--d:0.24s">Get in Touch</button>
                 <p class="ps-form-status" role="status" aria-live="polite" hidden></p>
               </form>
+        </div>
       </div>
     </section>
 
     <div style="display: none;">
     <!-- HIDDEN "COMING SOON" BLOCK -->
     <div style="min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 2rem; background-color: #FAFAFA; color: #2C3E50; position: relative; z-index: 10;">
-      
+
       <!-- Background Glow -->
       <div style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(230, 126, 34, 0.05) 0%, transparent 60%); pointer-events: none;"></div>
 
@@ -333,7 +337,7 @@
   <script src="js/cursor.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/transitions.js"></script>
-  
+
   <script>
     (function () {
       var r = document.documentElement;
@@ -343,8 +347,28 @@
           if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
         });
       }, { threshold: 0.12 });
-      document.querySelectorAll('.ct-main [data-reveal], .ct-block').forEach(function (el) { io.observe(el); });
+      document.querySelectorAll('.ct-main [data-reveal]').forEach(function (el) { io.observe(el); });
       r.classList.add('ct-ready');
+    })();
+  </script>
+
+  <!-- Floating labels: keeps each label lifted while its field has text -->
+  <script>
+    (function () {
+      var form = document.querySelector('.ct-form');
+      if (!form) return;
+      var fields = [].slice.call(form.querySelectorAll('input:not([type="hidden"]):not([name="_gotcha"]), textarea'));
+      function refresh() {
+        fields.forEach(function (el) {
+          var auto = false;
+          try { auto = el.matches(':-webkit-autofill'); } catch (e) {}
+          var g = el.closest('.ct-form-group');
+          if (g) g.classList.toggle('is-filled', el.value !== '' || auto);
+        });
+      }
+      form.addEventListener('input', refresh);
+      form.addEventListener('change', refresh);
+      refresh(); setTimeout(refresh, 400); setTimeout(refresh, 1500);
     })();
   </script>
 

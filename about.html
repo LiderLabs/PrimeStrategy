@@ -109,12 +109,6 @@
     }
 
     /* Shared typography */
-    .ab-eyebrow {
-      display: block; margin: 0 0 1.4rem;
-      font: 800 .95rem/1 'Inter', sans-serif;
-      letter-spacing: .22em; text-transform: uppercase;
-      color: var(--orange);
-    }
     .ab-display {
       margin: 0; font-family: 'Fraunces', serif; font-weight: 700;
       line-height: .96; letter-spacing: -.028em;
@@ -343,7 +337,7 @@
     .ab-caption__reach { font: 700 .85rem/1.2 'Inter', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
 
     .ab-purpose__content { display: flex; flex-direction: column; gap: 3.2rem; }
-    .ab-block h3 {
+    .ab-block h2 {
       margin: 0 0 1.1rem; font-family: 'Fraunces', serif; font-weight: 700;
       font-size: clamp(2.6rem, 4.8vw, 4rem); line-height: 1.02; letter-spacing: -.025em; color: var(--orange);
     }
@@ -362,7 +356,6 @@
       color: var(--navy);
     }
     .ab-expertise__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(3rem, 7vw, 7rem); align-items: center; }
-    .ab-expertise .ab-eyebrow { color: var(--orange-ink); }
     .ab-expertise__title { font-size: clamp(3.2rem, 6.4vw, 5.8rem); color: var(--navy); margin-bottom: 2.2rem; }
     .ab-expertise__desc {
       margin: 0 0 2.8rem; padding-left: 1.6rem; border-left: 3px solid var(--orange);
@@ -502,7 +495,6 @@
 
       <div class="ab-hero__content">
         <div class="ab-hero__copy">
-          <p class="ab-eyebrow" data-anim="up">About PrimeStrategy</p>
           <h1 id="hero-title" class="ab-display ab-hero__title" data-split="mask">What We <em>Do</em></h1>
           <p class="ab-hero__lead" data-split="soft">PrimeStrategy Ghana Ltd. is an indigenous strategic consulting and business solutions firm dedicated to helping organizations address business challenges, improve performance, and achieve sustainable growth.</p>
 
@@ -523,7 +515,6 @@
     <section class="ab-section ab-practice" id="practice" aria-labelledby="practice-title">
       <div class="ab-wrap ab-practice__grid">
         <div class="ab-practice__label">
-          <p class="ab-eyebrow" data-anim="up">The Practice</p>
           <h2 id="practice-title" class="ab-display" data-split="mask">How we <em>work</em></h2>
         </div>
 
@@ -579,13 +570,12 @@
 
         <div class="ab-purpose__content">
           <div class="ab-block" data-anim="right">
-            <h2 class="ab-eyebrow" id="purpose-title" data-anim="up">Our Purpose</h2>
-            <h3 data-split="mask">Our Vision</h3>
+            <h2 id="purpose-title" data-split="mask">Our Vision</h2>
             <p data-split="scrub">To become a trusted strategic consulting partner, helping organizations unlock opportunities, improve performance, and achieve sustainable growth through informed decisions and practical business solutions.</p>
           </div>
 
           <div class="ab-block" data-anim="right">
-            <h3 data-split="mask">Our Mission</h3>
+            <h2 data-split="mask">Our Mission</h2>
             <p data-split="scrub">To provide organizations with strategic guidance, research driven insights, and innovative business solutions that address challenges, strengthen performance, and create lasting value.</p>
           </div>
         </div>
@@ -597,7 +587,6 @@
       <div class="ab-wrap ab-expertise__grid">
 
         <div class="ab-expertise__text">
-          <p class="ab-eyebrow" data-anim="up">Our Expertise</p>
           <h2 id="expertise-title" class="ab-display ab-expertise__title" data-split="mask">Core Services</h2>
           <p class="ab-expertise__desc" data-split="soft">We partner with organizations to assess business challenges, identify opportunities, and develop practical strategies that strengthen operations and support sustainable growth.</p>
           <ul class="ab-tags">

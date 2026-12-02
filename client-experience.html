@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600;1,9..144,700&display=swap" rel="stylesheet">
-  
+
   <link rel="stylesheet" href="css/shared.css">
   <link rel="stylesheet" href="css/page.css">
-  
+
   <style>
     /* ═══ BRAND ═══ */
     :root {
@@ -35,7 +35,7 @@
 
     /* ═══ PHONE / TABLET: media sits above each text block ═══ */
     .cx-stage { display: none; }
-    .cx-ch { padding: 0 0 5rem; }
+    .cx-ch { padding: 0 0 5rem; scroll-margin-top: var(--cx-nav-h); }
     .cx-ch--hero { padding-top: var(--cx-nav-h); }
     .cx-text { padding: 2.5rem 1.35rem 0; max-width: 44rem; margin: 0 auto; }
 
@@ -47,16 +47,11 @@
     .cx-slot > video { z-index: 2; opacity: 0; transition: opacity 0.8s ease; }
     .cx-slot > video.is-ready { opacity: 1; }
 
-    .cx-scene--trio { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 3fr 2fr; gap: 4px; }
-    .cx-scene--trio .cx-slot { position: relative; }
-    .cx-slot--big { grid-column: 1 / -1; }
-
     .cx-scene--logos { aspect-ratio: auto; display: flex; align-items: center; justify-content: center; padding: 2.5rem 1.35rem; }
     .cx-logos { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 12px; width: 100%; max-width: 620px; }
     .cx-logo { position: relative; width: calc(50% - 6px); aspect-ratio: 3 / 2; border-radius: 4px; background: #FFFFFF; overflow: hidden; }
     .cx-logo img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; }
     .cx-logo .cx-guide { color: #34495E; }
-    /* logos supplied on their own colour fill the whole card */
     .cx-logo--fill.has-media { background: #F2AE1A; }
     .cx-logo--fill img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
     body[data-guides="off"] .cx-logo:not(.has-media) { display: none; }
@@ -69,30 +64,36 @@
       padding: 0.75rem; text-align: center;
       font: 500 0.82rem/1.5 'Inter', sans-serif; color: rgba(255, 255, 255, 0.82);
       overflow-wrap: anywhere;
+      z-index: 3;
     }
     .cx-guide b { font-size: 1rem; font-weight: 600; color: #fff; }
     .has-media > .cx-guide { display: none; }
     body[data-guides="off"] .cx-guide,
     body[data-guides="off"] .cx-guide-only { display: none; }
-    /* With labels off, an empty space shows your existing background photo */
     body[data-guides="off"] .cx-slot {
       background: linear-gradient(rgba(6, 16, 29, 0.5), rgba(6, 16, 29, 0.5)), url('images/client-experience-bg.jpg') center / cover, var(--ps-navy);
     }
 
-    /* ═══ TYPE ═══ */
-    .cx-eyebrow {
-      display: block; margin-bottom: 1.25rem;
-      font: 600 0.78rem/1.6 'Inter', sans-serif; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ps-orange);
+    @media (max-width: 999px) {
+      .cx-scene[data-scene="1"] .cx-slot > img { object-position: 50% 80%; }
     }
+
+    /* ═══ TYPE ═══ */
     .cx-title {
       font-family: 'Fraunces', serif; font-weight: 600; color: #fff;
       font-size: clamp(2.4rem, 4.6vw, 4.4rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0;
     }
-    .cx-ch--hero .cx-title { font-size: clamp(2.8rem, 5.6vw, 5.6rem); line-height: 1.04; }
+    .cx-ch--hero .cx-title { font-size: clamp(2.8rem, 5.6vw, 5.6rem); line-height: 1.04; margin-bottom: 2.25rem; }
     .cx-title em { color: var(--ps-orange); font-style: italic; }
     .cx-rule { display: block; height: 1px; background: var(--ps-orange); margin: 2rem 0; transform-origin: 0 50%; }
     .cx-lead { font: 400 1.15rem/1.8 'Inter', sans-serif; color: rgba(255, 255, 255, 0.9); max-width: 36rem; margin: 0 0 1.3rem; }
     .cx-lead:last-child { margin-bottom: 0; }
+    .cx-lead--intro { margin-top: 1.5rem; max-width: none; }
+
+    .cx-sub {
+      font: 600 clamp(1.35rem, 2vw, 1.65rem)/1.3 'Fraunces', serif; color: #fff; margin: 0 0 0.9rem;
+    }
+    .cx-tag { font: italic 600 clamp(1.25rem, 1.9vw, 1.55rem)/1.35 'Fraunces', serif; color: var(--ps-orange); margin: 1.1rem 0 0; }
 
     .cx-stat-icon { width: 72px; height: 72px; color: #fff; display: block; margin-bottom: 1.75rem; }
     .cx-stat-title {
@@ -104,35 +105,325 @@
       font-size: 2.1em; line-height: 1; text-align: left;
     }
 
-    /* Spaces for real testimonials and projects */
     .cx-entry {
       margin-top: 2rem; padding: 2.5rem 1.25rem; border: 1px dashed rgba(255, 255, 255, 0.4); border-radius: 4px;
       text-align: center; font: 500 0.95rem/1.5 'Inter', sans-serif; color: rgba(255, 255, 255, 0.82);
     }
-    .cx-quote, .cx-project { margin: 2rem 0 0; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.2); font-family: 'Inter', sans-serif; font-size: 1.12rem; line-height: 1.75; }
+    .cx-quote { margin: 2rem 0 0; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.2); font-family: 'Inter', sans-serif; font-size: 1.12rem; line-height: 1.75; }
     .cx-quote cite { display: block; margin-top: 0.75rem; font-style: normal; color: var(--ps-orange); }
-    .cx-project h3 { font: 600 1.5rem/1.25 'Fraunces', serif; color: #fff; margin: 0 0 0.75rem; }
 
-    /* ═══ IN-SECTION MOTION: words rise one by one, rules draw across ═══ */
+    /* ═══ OUR PROJECT EXPERIENCE: full-width screen cards & text ═══ */
+    .cx-pe {
+      position: relative; z-index: 1;
+      width: 100%;
+      background: var(--ps-navy-deep);
+      padding: calc(var(--cx-nav-h) + 3.5rem) 0 5.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      scroll-margin-top: var(--cx-nav-h);
+    }
+    .cx-pe__in {
+      width: 100%;
+      max-width: none;
+      box-sizing: border-box;
+      padding: 0 clamp(1.25rem, 3.5vw, 3.5rem);
+    }
+    .cx-pe__head {
+      width: 100%;
+      max-width: none;
+      margin-bottom: 3rem;
+    }
+    .cx-pe__list {
+      display: grid;
+      width: 100%;
+      gap: 2rem;
+    }
+    .cx-pe-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      width: 100%;
+      background: #0B162B;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.35s ease, transform 0.45s var(--cx-ease);
+    }
+    .cx-pe-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-3px);
+    }
+    .cx-pe-card__media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #132340;
+    }
+    .cx-pe-card__media .cx-slot {
+      position: absolute;
+      inset: 0;
+    }
+    .cx-pe-card__media .cx-slot > img {
+      transition: transform 0.85s var(--cx-ease);
+    }
+    .cx-pe-card:hover .cx-pe-card__media .cx-slot > img {
+      transform: scale(1.04);
+    }
+    .cx-pe-card__body {
+      padding: 1.75rem 1.4rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .cx-pe-card__body h3 {
+      font: 600 clamp(1.45rem, 2.2vw, 2rem)/1.22 'Fraunces', serif;
+      color: #fff;
+      margin: 0 0 1rem;
+    }
+    .cx-pe-card__body p {
+      font: 400 clamp(1rem, 1.1vw, 1.12rem)/1.78 'Inter', sans-serif;
+      color: rgba(255, 255, 255, 0.86);
+      margin: 0 0 0.9rem;
+      max-width: none;
+    }
+    .cx-pe-card__body p:last-child {
+      margin-bottom: 0;
+    }
+    .cx-pe-card__body a {
+      color: var(--ps-orange);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .cx-pe-card__body a:hover,
+    .cx-pe-card__body a:focus-visible {
+      color: #fff;
+    }
+
+    @media (min-width: 900px) {
+      .cx-pe {
+        padding: calc(var(--cx-nav-h) + 4rem) 0 7rem;
+      }
+      .cx-pe__head {
+        margin-bottom: 3.75rem;
+      }
+      .cx-pe__list {
+        gap: 2.25rem;
+      }
+      .cx-pe-card {
+        grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+        align-items: stretch;
+      }
+      .cx-pe-card__media {
+        aspect-ratio: auto;
+        min-height: 360px;
+      }
+      .cx-pe-card--flip .cx-pe-card__media {
+        order: 2;
+      }
+      .cx-pe-card--flip .cx-pe-card__body {
+        order: 1;
+      }
+      .cx-pe-card__body {
+        padding: clamp(2.25rem, 4vw, 4rem);
+      }
+    }
+
+    /* ═══ ULTIMATE LOYALTY TEST: clean structured architecture, no orange borders, no dots ═══ */
+    .cx-ult {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      background: #0E1B33;
+      color: #fff;
+      padding: calc(var(--cx-nav-h) + 3.5rem) 0 5.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      scroll-margin-top: var(--cx-nav-h);
+    }
+    .cx-ult__in {
+      width: 100%;
+      max-width: none;
+      box-sizing: border-box;
+      padding: 0 clamp(1.25rem, 3.5vw, 3.5rem);
+    }
+
+    /* Tier 1: Overview Header */
+    .cx-ult__header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding-bottom: 2.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .cx-ult__header .cx-title {
+      font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+    }
+    .cx-ult__intro p {
+      font: 400 clamp(1rem, 1.12vw, 1.12rem)/1.76 'Inter', sans-serif;
+      color: rgba(255, 255, 255, 0.88);
+      margin: 0 0 1rem;
+    }
+    .cx-ult__intro p:last-child { margin-bottom: 0; }
+
+    /* Tier 2: How It Works + Two Questions */
+    .cx-ult__mechanism {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 2.75rem;
+    }
+    .cx-ult__how-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .cx-ult__how-copy p {
+      font: 400 clamp(0.98rem, 1.08vw, 1.08rem)/1.75 'Inter', sans-serif;
+      color: rgba(255, 255, 255, 0.86);
+      margin: 0 0 0.95rem;
+    }
+    .cx-ult__how-copy p:last-child { margin-bottom: 0; }
+
+    .cx-ult__questions-box {
+      background: #091324;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: clamp(1.75rem, 3vw, 2.5rem);
+    }
+    .cx-ult__q-lead {
+      font: 500 1rem/1.6 'Inter', sans-serif;
+      color: rgba(255, 255, 255, 0.72);
+      margin: 0 0 1.4rem;
+    }
+    .cx-ult__q-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1.5rem;
+    }
+    .cx-ult__q-list li {
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cx-ult__q-list li:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+    .cx-ult__q-text {
+      display: block;
+      font: 600 clamp(1.3rem, 2vw, 1.8rem)/1.28 'Fraunces', serif;
+      color: #fff;
+    }
+    .cx-ans {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+    }
+    .cx-ans span {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 1.2rem;
+      border-radius: 999px;
+      font: 600 0.92rem/1 'Inter', sans-serif;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .cx-ans span:first-child {
+      color: var(--ps-orange);
+    }
+
+    /* Tier 3: Two Balanced Insight Cards */
+    .cx-ult__pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      margin-top: 2.5rem;
+    }
+    .cx-ult__card {
+      background: #091324;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: clamp(1.75rem, 3vw, 2.4rem);
+    }
+    .cx-ult__card p {
+      font: 400 clamp(0.98rem, 1.08vw, 1.08rem)/1.75 'Inter', sans-serif;
+      color: rgba(255, 255, 255, 0.86);
+      margin: 0;
+    }
+
+    /* Tier 4: Structured Benefits Grid (no dots) */
+    .cx-ult__benefits {
+      margin-top: 2.25rem;
+      background: #091324;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: clamp(1.75rem, 3vw, 2.5rem);
+    }
+    .cx-ult__benefits ul {
+      list-style: none;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0 3rem;
+    }
+    .cx-ult__benefits li {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font: 400 1.02rem/1.6 'Inter', sans-serif;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Closing Attribution */
+    .cx-ult__ends {
+      margin: 2.25rem 0 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font: 400 0.95rem/1.7 'Inter', sans-serif;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    @media (min-width: 960px) {
+      .cx-ult { padding: calc(var(--cx-nav-h) + 4rem) 0 6.5rem; }
+      .cx-ult__header {
+        grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+        gap: clamp(2.5rem, 5vw, 5rem);
+        align-items: start;
+      }
+      .cx-ult__mechanism {
+        grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+        gap: clamp(2.5rem, 5vw, 5rem);
+        align-items: stretch;
+        margin-top: 3rem;
+      }
+      .cx-ult__pillars {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 2.75rem;
+      }
+      .cx-ult__benefits ul {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ═══ IN-SECTION MOTION ═══ */
     .cx-w { display: inline-block; }
     .js .cx-words .cx-w {
       opacity: 0; transform: translateY(0.45em) rotate(4deg); transform-origin: 0 100%;
       transition: opacity 0.7s ease, transform 0.9s var(--cx-ease); transition-delay: calc(var(--i) * 90ms);
     }
     .js .cx-words.is-in .cx-w { opacity: 1; transform: none; }
-    .js .cx-fx { opacity: 0; transition: opacity 0.9s ease, transform 1.1s var(--cx-ease); transition-delay: var(--d, 0s); }
+    .js .cx-fx { opacity: 0; transform: translateY(18px); transition: opacity 0.9s ease, transform 1.1s var(--cx-ease); transition-delay: var(--d, 0s); }
     .js .cx-rule.cx-fx { opacity: 1; transform: scaleX(0); transition-duration: 1.3s; }
-    .js .cx-fx.is-in { opacity: 1; }
+    .js .cx-fx.is-in { opacity: 1; transform: none; }
     .js .cx-rule.cx-fx.is-in { transform: scaleX(1); }
 
     /* ═══ DESKTOP: text scrolls on the left, media stays on the right ═══ */
     @media (min-width: 1000px) {
       .cx-walk.is-split { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: start; }
       .is-split .cx-stage {
-        display: block; grid-column: 2; grid-row: 1 / span 6;
+        display: block; grid-column: 2;
         position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; background: var(--ps-navy);
       }
-      /* soft shade so the nav stays readable over bright media */
       .is-split .cx-stage::after {
         content: ""; position: absolute; left: 0; right: 0; top: 0; height: 180px; z-index: 3; pointer-events: none;
         background: linear-gradient(180deg, rgba(6, 16, 29, 0.85), rgba(6, 16, 29, 0));
@@ -143,14 +434,12 @@
       }
       .is-split .cx-text { width: 100%; max-width: none; margin: 0; padding: 0 clamp(2.5rem, 5vw, 6rem); }
 
-      /* SECTION TO SECTION: scenes crossfade and settle */
       .is-split .cx-scene {
         position: absolute; inset: 0; aspect-ratio: auto;
         opacity: 0; transform: scale(1.07);
         transition: opacity 1s ease, transform 1.8s var(--cx-ease);
       }
       .is-split .cx-scene.is-on { opacity: 1; transform: none; z-index: 1; }
-      .is-split .cx-scene--trio { grid-template-rows: 3fr 2fr; }
       .is-split .cx-scene--logos { display: flex; padding: calc(var(--cx-nav-h) + 2rem) 3rem 3rem; }
       .is-split .cx-scene--logos.is-on { z-index: 4; }
       .is-split .cx-logo { aspect-ratio: auto; height: clamp(90px, 17vh, 170px); }
@@ -160,6 +449,7 @@
     @media (prefers-reduced-motion: reduce) {
       .js .cx-words .cx-w, .js .cx-fx, .js .cx-rule.cx-fx { opacity: 1; transform: none; transition: none; }
       .is-split .cx-scene { transform: none; transition: none; }
+      .cx-pe-card, .cx-pe-card__media .cx-slot > img { transition: none; }
     }
   </style>
 </head>
@@ -209,29 +499,31 @@
   <!-- ═══ CONTENT ═══ -->
   <main class="cx-main">
 
-    <div class="cx-walk" id="cxWalk">
-      <div class="cx-stage" id="cxStage" aria-hidden="true"></div>
+    <!-- ══════ GALLERY WALK A: Hero (and optional Testimonials) ══════ -->
+    <div class="cx-walk" id="cxWalkA">
+      <div class="cx-stage" aria-hidden="true"></div>
 
-      <!-- 01. HERO -->
+      <!-- 1. HERO -->
       <section class="cx-ch cx-ch--hero" data-ch="1">
         <figure class="cx-scene" data-scene="1" aria-hidden="true">
           <div class="cx-slot">
-            <span class="cx-guide"><b>Video: meeting table, slow move</b>cx-hero.mp4, cx-hero-mobile.mp4, cx-hero.jpg</span>
+            <span class="cx-guide"><b>Image: boardroom working session</b>cx-hero.jpg</span>
             <img src="images/client-experience/cx-hero.jpg" alt="" decoding="async">
-            <video muted loop playsinline preload="none" data-src="images/client-experience/cx-hero.mp4" data-src-mobile="images/client-experience/cx-hero-mobile.mp4"></video>
           </div>
         </figure>
         <div class="cx-text">
-          <span class="cx-eyebrow cx-fx">Client Experiences &amp; Testimonials</span>
           <h1 class="cx-title cx-words">Our Work. Our <em>Impact</em>.</h1>
-          <span class="cx-rule cx-fx" style="--d:.55s" aria-hidden="true"></span>
-          <p class="cx-lead cx-fx" style="--d:.7s">At PrimeStrategy, we measure our success by the value we create for the organizations we serve.</p>
-          <p class="cx-lead cx-fx" style="--d:.85s">Through strategic consulting, research, and practical business solutions, we have supported clients across different industries in addressing challenges, improving performance, and making informed decisions.</p>
-          <p class="cx-lead cx-fx" style="--d:1s">Explore our project experiences, client partnerships, and the impact of our work.</p>
+          <p class="cx-lead cx-fx" style="--d:.55s">At PrimeStrategy, we measure our success by the value we create for the organizations we serve.</p>
+          <p class="cx-lead cx-fx" style="--d:.7s">Through strategic consulting, research, and practical business solutions, we have supported clients across different industries in addressing challenges, improving performance, and making informed decisions.</p>
+          <p class="cx-lead cx-fx" style="--d:.85s">Explore our project experiences, client partnerships, and the impact of our work.</p>
         </div>
       </section>
 
-      <!-- 02. CLIENT TESTIMONIALS -->
+      <!-- 2. CLIENT TESTIMONIALS (switched off for now, kept for later)
+           To bring it back: delete this opening comment line and the closing line "END OF SWITCHED-OFF TESTIMONIALS".
+           Remember to add the real testimonial before switching it on.
+           It belongs in this gallery walk (it has data-ch="2"), so nothing else needs renumbering.
+
       <section class="cx-ch" data-ch="2">
         <figure class="cx-scene" data-scene="2" aria-hidden="true">
           <div class="cx-slot">
@@ -244,42 +536,207 @@
           <span class="cx-rule cx-fx" style="--d:.45s" aria-hidden="true"></span>
           <p class="cx-lead cx-fx" style="--d:.6s">Feedback and experiences shared by clients who have worked with PrimeStrategy, highlighting the value of our services and professional relationships.</p>
           <div class="cx-entry cx-guide-only">Space for client testimonials</div>
-          <!-- Add real testimonials here, one block each:
+          Add real testimonials here, one block each:
           <blockquote class="cx-quote"><p>Client's words</p><cite>Name, Organization</cite></blockquote>
-          -->
         </div>
       </section>
 
-      <!-- 03. PROJECT EXPERIENCES -->
-      <section class="cx-ch" data-ch="3">
-        <figure class="cx-scene cx-scene--trio" data-scene="3" aria-hidden="true">
-          <div class="cx-slot cx-slot--big">
-            <span class="cx-guide"><b>Image: field notes</b>cx-project-1.jpg</span>
-            <img src="images/client-experience/cx-project-1.jpg" alt="" decoding="async">
-          </div>
-          <div class="cx-slot">
-            <span class="cx-guide"><b>Image: tablet on a desk</b>cx-project-2.jpg</span>
-            <img src="images/client-experience/cx-project-2.jpg" alt="" decoding="async">
-          </div>
-          <div class="cx-slot">
-            <span class="cx-guide"><b>Image: site plan</b>cx-project-3.jpg</span>
-            <img src="images/client-experience/cx-project-3.jpg" alt="" decoding="async">
-          </div>
-        </figure>
-        <div class="cx-text">
-          <h2 class="cx-title cx-words">Our Project Experiences</h2>
-          <span class="cx-rule cx-fx" style="--d:.45s" aria-hidden="true"></span>
-          <p class="cx-lead cx-fx" style="--d:.6s">Selected projects showcasing the challenges addressed, solutions provided, and outcomes achieved through our work.</p>
-          <div class="cx-entry cx-guide-only">Space for project entries</div>
-          <!-- Add real projects here, one block each:
-          <article class="cx-project"><h3>Project name</h3><p>Challenge, solution and outcome</p></article>
-          -->
-        </div>
-      </section>
+      END OF SWITCHED-OFF TESTIMONIALS -->
+    </div>
 
-      <!-- 04. ORGANIZATIONS: add only logos you have permission to use -->
-      <section class="cx-ch cx-ch--orgs" data-ch="4">
-        <figure class="cx-scene cx-scene--logos" data-scene="4" aria-hidden="true">
+    <!-- ══════ 3. OUR PROJECT EXPERIENCE: full-width screen layout, 7 cards with attached images ══════ -->
+    <section class="cx-pe" id="projectExperience" aria-labelledby="peTitle">
+      <div class="cx-pe__in">
+
+        <header class="cx-pe__head">
+          <h2 class="cx-title cx-words" id="peTitle">Our Project Experience</h2>
+          <span class="cx-rule cx-fx" style="--d:.35s" aria-hidden="true"></span>
+          <p class="cx-lead cx-lead--intro cx-fx" style="--d:.45s">Our experience spans a diverse range of industries, supporting businesses from their initial planning and market entry stages through to operational improvement and customer experience management. Our projects demonstrate our ability to address business challenges, uncover opportunities and deliver practical solutions that support informed decision-making and sustainable growth.</p>
+        </header>
+
+        <div class="cx-pe__list">
+
+          <!-- 1 -->
+          <article class="cx-pe-card cx-fx">
+            <div class="cx-pe-card__media">
+              <div class="cx-slot">
+                <span class="cx-guide"><b>Image 1: Market Feasibility &amp; Business Plan</b>cx-pe-1.jpg</span>
+                <img src="images/client-experience/cx-pe-1.jpg" alt="Business plan notebook, growth curve sketch, and market feasibility tablet on desk" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="cx-pe-card__body">
+              <h3>Market Feasibility Studies &amp; Business Plan Development</h3>
+              <p>Conducted market feasibility studies to evaluate business viability, market demand, consumer needs and growth potential. Developed comprehensive business plans to guide business establishment, strategic direction and operational planning.</p>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="cx-pe-card cx-pe-card--flip cx-fx">
+            <div class="cx-pe-card__media">
+              <div class="cx-slot">
+                <span class="cx-guide"><b>Image 2: Market Entry Strategy</b>cx-pe-2.jpg</span>
+                <img src="images/client-experience/cx-pe-2.jpg" alt="Executive opening glass entrance into a new commercial space" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="cx-pe-card__body">
+              <h3>Market Entry Strategy &amp; Assessment</h3>
+              <p>Conducted market assessments to identify business opportunities, understand industry dynamics, evaluate barriers to entry and develop strategic recommendations to support successful market entry.</p>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="cx-pe-card cx-fx">
+            <div class="cx-pe-card__media">
+              <div class="cx-slot">
+                <span class="cx-guide"><b>Image 3: Competitor Benchmarking</b>cx-pe-3.jpg</span>
+                <img src="images/client-experience/cx-pe-3.jpg" alt="Side-by-side monitors showing comparative benchmarking visuals" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="cx-pe-card__body">
+              <h3>Competitor Benchmarking &amp; Analysis</h3>
+              <p>Evaluated competitors' market positioning, product and service offerings, pricing and customer experience to identify performance gaps and opportunities for business differentiation.</p>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="cx-pe-card cx-pe-card--flip cx-fx">
+            <div class="cx-pe-card__media">
+              <div class="cx-slot">
+                <span class="cx-guide"><b>Image 4: Product Testing &amp; Consumer Research</b>cx-pe-4.jpg</span>
+                <img src="images/client-experience/cx-pe-4.jpg" alt="Consumer evaluating product preferences on a tablet during a research session" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="cx-pe-card__body">
+              <h3>Product Testing &amp; Consumer Research</h3>
+              <p>Conducted taste test surveys within the food and beverage industry to assess consumer preferences, product acceptance, taste and overall appeal. Generated insights to support product development and marketing decisions.</p>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="cx-pe-card cx-fx">
+            <div class="cx-pe-card__media">
+              <div class="cx-slot">
+                <span class="cx-guide"><b>Image 5: Multi-Channel Service Audit</b>cx-pe-5.jpg</span>
+                <img src="images/client-experience/cx-pe-5.jpg" alt="Mobile banking interface on a physical bank service counter" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="cx-pe-card__body">
+              <h3>Multi-Channel Service Experience Audit</h3>
+              <p>Evaluated service delivery across physical and digital channels within the banking industry to identify operational gaps, assess adherence to service standards and recommend areas for improvement.</p>
+            </div>
+          </article>
+
+          <!-- 6 -->
+          <article class="cx-pe-card cx-pe-card--flip cx-fx">
+            <div class="cx-pe-card__media">
+              <div class="cx-slot">
+                <span class="cx-guide"><b>Image 6: Customer Satisfaction &amp; Loyalty</b>cx-pe-6.jpg</span>
+                <img src="images/client-experience/cx-pe-6.jpg" alt="Customer receiving service warmly across a counter" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="cx-pe-card__body">
+              <h3>Customer Satisfaction &amp; Loyalty Surveys</h3>
+              <p>Conducted customer surveys to measure customer satisfaction (CSAT), likelihood to recommend (NPS), ease of doing business (CES) and the reasons behind customers’ willingness or unwillingness to recommend an organisation, using PrimeStrategy’s proprietary <a href="#ult">Ultimate Loyalty Test (ULT)</a>.</p>
+              <p>Generated actionable insights to identify service improvement opportunities, strengthen customer relationships and inform customer retention strategies.</p>
+            </div>
+          </article>
+
+          <!-- 7 -->
+          <article class="cx-pe-card cx-fx">
+            <div class="cx-pe-card__media">
+              <div class="cx-slot">
+                <span class="cx-guide"><b>Image 7: Mystery Shopping Assessment</b>cx-pe-7.jpg</span>
+                <img src="images/client-experience/cx-pe-7.jpg" alt="Customer observing teller service inside a traditional Ghanaian banking hall" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="cx-pe-card__body">
+              <h3>Mystery Shopping &amp; Service Quality Assessment</h3>
+              <p>Conducted independent mystery shopping assessments across banking and insurance companies. Evaluated employee performance, customer interactions, service delivery and adherence to established service standards to identify opportunities for improvement.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ ULTIMATE LOYALTY TEST: clean structured architecture ══════ -->
+    <section class="cx-ult" id="ult" aria-labelledby="ultTitle">
+      <div class="cx-ult__in">
+
+        <!-- Tier 1: Overview Header -->
+        <div class="cx-ult__header">
+          <div>
+            <h2 class="cx-title cx-words" id="ultTitle">Ultimate Loyalty Test (ULT)</h2>
+            <p class="cx-tag cx-fx" style="--d:.35s">Beyond the Response. Understand the Reason.</p>
+          </div>
+          <div class="cx-ult__intro cx-fx" style="--d:.2s">
+            <p>The Ultimate Loyalty Test (ULT) is a proprietary customer loyalty assessment model developed by PrimeStrategy Ghana Ltd. to measure customer loyalty, identify potential flight risk and, most importantly, understand the reasons behind customers' willingness or unwillingness to recommend an organisation.</p>
+            <p>ULT goes beyond conventional customer experience measurement by placing emphasis on the factors that influence customer decisions. It provides organisations with actionable insights into what they are doing right, where they are falling short and what they need to improve.</p>
+          </div>
+        </div>
+
+        <!-- Tier 2: How It Works & Core Questions -->
+        <div class="cx-ult__mechanism">
+          <div class="cx-ult__how-copy cx-fx">
+            <h3 class="cx-sub">How It Works</h3>
+            <p>ULT adopts a simple binary-response approach (Yes or No) to distinguish between customers who are willing to recommend an organisation and those who are not, providing a clear indication of customer loyalty and potential flight risk.</p>
+            <p>While the first question establishes the customer's willingness to recommend, the second uncovers the underlying reasons for their response.</p>
+            <p>This approach enables organisations to identify the specific factors driving customer loyalty and potential flight risk, providing a clear direction for improvement.</p>
+          </div>
+
+          <div class="cx-ult__questions-box cx-fx">
+            <p class="cx-ult__q-lead">The model is built around two fundamental questions:</p>
+            <ul class="cx-ult__q-list">
+              <li>
+                <span class="cx-ult__q-text">Would you recommend our organisation to others?</span>
+                <span class="cx-ans" aria-hidden="true"><span>Yes</span><span>No</span></span>
+              </li>
+              <li>
+                <span class="cx-ult__q-text">Why would you or would you not recommend us?</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tier 3: Value Pillars -->
+        <div class="cx-ult__pillars">
+          <article class="cx-ult__card cx-fx">
+            <h3 class="cx-sub">What Makes ULT Different?</h3>
+            <p>The value of ULT lies not only in measuring customer loyalty but also in understanding what drives it. Its emphasis on the reasons behind customer responses enables organisations to move beyond numerical scores and gain a deeper understanding of customer experiences, expectations and decisions.</p>
+          </article>
+
+          <article class="cx-ult__card cx-fx">
+            <h3 class="cx-sub">From Customer Feedback to Business Decisions</h3>
+            <p>Applicable across banking, insurance, telecommunications, retail and other industries, ULT transforms customer feedback into actionable business intelligence, enabling organisations to improve service delivery, strengthen customer loyalty and drive sustainable growth.</p>
+          </article>
+        </div>
+
+        <!-- Tier 4: Benefits (clean rows, no dots) -->
+        <div class="cx-ult__benefits cx-fx">
+          <h3 class="cx-sub">Benefits to Your Organisation</h3>
+          <ul>
+            <li>Measure customer loyalty and potential flight risk.</li>
+            <li>Understand why customers would or would not recommend your organisation.</li>
+            <li>Identify key drivers of customer loyalty.</li>
+            <li>Uncover underlying service and operational challenges.</li>
+            <li>Develop targeted customer retention strategies.</li>
+            <li>Prioritise improvements based on direct customer feedback.</li>
+            <li>Strengthen customer relationships and competitive positioning.</li>
+          </ul>
+        </div>
+
+        <p class="cx-ult__ends cx-fx">The Ultimate Loyalty Test (ULT) is a proprietary customer loyalty assessment model developed by PrimeStrategy Ghana Ltd.</p>
+
+      </div>
+    </section>
+
+    <!-- ══════ GALLERY WALK B: Organizations, Engagements, Project Hours ══════ -->
+    <div class="cx-walk" id="cxWalkB">
+      <div class="cx-stage" aria-hidden="true"></div>
+
+      <!-- 5. ORGANIZATIONS: add only logos you have permission to use -->
+      <section class="cx-ch cx-ch--orgs" data-ch="5">
+        <figure class="cx-scene cx-scene--logos" data-scene="5" aria-hidden="true">
           <div class="cx-logos">
             <div class="cx-logo"><span class="cx-guide">Logo 1<br>cx-logo-1.png</span><img src="images/client-experience/cx-logo-1.png" alt="" decoding="async"></div>
             <div class="cx-logo cx-logo--fill"><span class="cx-guide">Logo 2<br>cx-logo-2.png</span><img src="images/client-experience/cx-logo-2.png" alt="" decoding="async"></div>
@@ -298,9 +755,9 @@
         </div>
       </section>
 
-      <!-- 05. 50+ CLIENT ENGAGEMENTS -->
-      <section class="cx-ch cx-ch--stat" data-ch="5">
-        <figure class="cx-scene" data-scene="5" aria-hidden="true">
+      <!-- 6. 50+ CLIENT ENGAGEMENTS -->
+      <section class="cx-ch cx-ch--stat" data-ch="6">
+        <figure class="cx-scene" data-scene="6" aria-hidden="true">
           <div class="cx-slot">
             <span class="cx-guide"><b>Image: Accra skyline (real photo)</b>cx-engagements.jpg</span>
             <img src="images/client-experience/cx-engagements.jpg" alt="" decoding="async">
@@ -308,7 +765,6 @@
         </figure>
         <div class="cx-text">
           <div class="cx-stat-icon-wrap cx-fx">
-            <!-- Three people above a handshake -->
             <svg class="cx-stat-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="50" cy="11" r="5.5" />
               <path d="M40.5 30 Q40.5 21.5 50 21.5 Q59.5 21.5 59.5 30 Z" />
@@ -329,9 +785,9 @@
         </div>
       </section>
 
-      <!-- 06. 5000+ PROJECT HOURS -->
-      <section class="cx-ch cx-ch--stat" data-ch="6">
-        <figure class="cx-scene" data-scene="6" aria-hidden="true">
+      <!-- 7. 5000+ PROJECT HOURS -->
+      <section class="cx-ch cx-ch--stat" data-ch="7">
+        <figure class="cx-scene" data-scene="7" aria-hidden="true">
           <div class="cx-slot">
             <span class="cx-guide"><b>Video: field research</b>cx-field.mp4, cx-field-mobile.mp4, cx-field.jpg</span>
             <img src="images/client-experience/cx-field.jpg" alt="" decoding="async">
@@ -340,19 +796,19 @@
         </figure>
         <div class="cx-text">
           <div class="cx-stat-icon-wrap cx-fx">
-            <svg class="cx-stat-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="50" cy="50" r="36" />
-                    <circle cx="50" cy="50" r="28" />
-                    <path d="M50 22 L50 26" />
-                    <path d="M50 78 L50 74" />
-                    <path d="M22 50 L26 50" />
-                    <path d="M78 50 L74 50" />
-                    <path d="M50 50 L50 32" />
-                    <path d="M50 50 L64 50" />
-                    <circle cx="50" cy="50" r="2" fill="currentColor" />
-                    <path d="M23 70 L28 70 L29 74 L33 75 L36 71 L40 74 L37 78 L39 82 L43 82 L43 87 L39 87 L37 91 L40 95 L36 98 L33 94 L29 95 L28 99 L23 99 L22 95 L18 94 L15 98 L11 95 L14 91 L12 87 L8 87 L8 82 L12 82 L14 78 L11 74 L15 71 L18 75 L22 74 Z" />
-                    <circle cx="25" cy="84" r="5" fill="none" />
-                  </svg>
+            <svg class="cx-stat-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="50" cy="50" r="36" />
+              <circle cx="50" cy="50" r="28" />
+              <path d="M50 22 L50 26" />
+              <path d="M50 78 L50 74" />
+              <path d="M22 50 L26 50" />
+              <path d="M78 50 L74 50" />
+              <path d="M50 50 L50 32" />
+              <path d="M50 50 L64 50" />
+              <circle cx="50" cy="50" r="2" fill="currentColor" />
+              <path d="M23 70 L28 70 L29 74 L33 75 L36 71 L40 74 L37 78 L39 82 L43 82 L43 87 L39 87 L37 91 L40 95 L36 98 L33 94 L29 95 L28 99 L23 99 L22 95 L18 94 L15 98 L11 95 L14 91 L12 87 L8 87 L8 82 L12 82 L14 78 L11 74 L15 71 L18 75 L22 74 Z" />
+              <circle cx="25" cy="84" r="5" fill="none" />
+            </svg>
           </div>
           <h3 class="cx-stat-title cx-fx" style="--d:.15s"><span class="cx-count" data-target="5000">5000</span>+<br>Project Hours</h3>
           <span class="cx-rule cx-fx" style="--d:.3s" aria-hidden="true"></span>
@@ -363,42 +819,22 @@
 
     <!-- "COMING SOON" SCREEN, kept but hidden -->
     <div style="display: none;">
-    <!-- VISIBLE UNDER CONSTRUCTION PAGE -->
     <div style="min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 2rem; background-color: #091322; color: #FFFFFF; position: relative; z-index: 10;">
-      
-      <!-- Background Glow -->
       <div style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(230, 126, 34, 0.08) 0%, transparent 60%); pointer-events: none;"></div>
-
-      <!-- Icon -->
       <svg style="width: 48px; height: 48px; stroke: var(--ps-orange-bright, #FF8A3D); margin-bottom: 2rem; animation: psaBounce 3s infinite ease-in-out; position: relative; z-index: 1;" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
       </svg>
-
-      <!-- Title -->
       <h1 style="font-family: 'Fraunces', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; margin-bottom: 1rem; color: #FFFFFF; position: relative; z-index: 1;">
         Client Experiences <span style="color: var(--ps-orange-bright, #FF8A3D); font-style: italic;">Coming Soon</span>.
       </h1>
-
-      <!-- Text -->
       <p style="font-family: 'Inter', sans-serif; font-size: 1.1rem; color: #CBD5E1; max-width: 500px; line-height: 1.6; margin-bottom: 3rem; position: relative; z-index: 1;">
         We are currently compiling our project experiences and testimonials. Please check back soon to see our impact.
       </p>
-
-      <!-- Button -->
       <a href="about.html" class="svc-btn" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem 2rem; border-radius: 6px; font-size: 0.95rem; text-decoration: none; position: relative; z-index: 1; background-color: var(--ps-orange-bright, #FF8A3D); color: white; font-family: 'Inter', sans-serif; font-weight: 600; transition: all 0.3s ease;">
         Explore Our About Page
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
-
-      <!-- Inline Keyframes for the bouncing icon -->
-      <style>
-        @keyframes psaBounce {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(8px); }
-        }
-      </style>
+      <style>@keyframes psaBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }</style>
     </div>
     </div>
 
@@ -410,7 +846,7 @@
   <script src="js/cursor.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/transitions.js"></script>
-  
+
   <script>
   (function () {
     'use strict';
@@ -421,12 +857,22 @@
     var hasIO  = 'IntersectionObserver' in window;
     function all(s, root) { return [].slice.call((root || document).querySelectorAll(s)); }
 
-    var walk     = document.getElementById('cxWalk');
-    var stage    = document.getElementById('cxStage');
-    var chapters = all('.cx-ch');
-    var scenes   = all('.cx-scene');
-    var active   = 1;
-    var videos   = [];
+    /* Each gallery walk has its own sticky stage, chapters and scenes */
+    var walks = all('.cx-walk').map(function (el) {
+      var chapters = all('.cx-ch', el);
+      return {
+        el: el,
+        stage: el.querySelector('.cx-stage'),
+        chapters: chapters,
+        scenes: all('.cx-scene', el),
+        active: +chapters[0].getAttribute('data-ch')
+      };
+    });
+    function walkOf(node) {
+      for (var i = 0; i < walks.length; i++) { if (walks[i].el.contains(node)) return walks[i]; }
+      return walks[0];
+    }
+    var videos = [];
 
     /* ── Media: hide the label once a file loads, remove missing files ── */
     all('.cx-slot > img, .cx-logo > img').forEach(function (img) {
@@ -434,14 +880,14 @@
       function ok() {
         box.classList.add('has-media');
         var s = box.closest('.cx-scene--logos');
-        if (s) { s.classList.remove('is-empty'); setActive(active); }
+        if (s) { s.classList.remove('is-empty'); var w = walkOf(s); setActive(w, w.active); }
       }
       function bad() { if (img.parentNode) img.parentNode.removeChild(img); }
       if (img.complete) { if (img.naturalWidth) ok(); else bad(); }
       else { img.addEventListener('load', ok); img.addEventListener('error', bad); }
     });
     var logoScene = document.querySelector('.cx-scene--logos');
-    if (!logoScene.querySelector('.has-media')) logoScene.classList.add('is-empty');
+    if (logoScene && !logoScene.querySelector('.has-media')) logoScene.classList.add('is-empty');
 
     /* ── Videos: load when needed, play only while on screen ── */
     videos = all('.cx-slot > video');
@@ -451,7 +897,8 @@
     }
     function sync(v) {
       var scene = v.closest('.cx-scene');
-      var on = v._seen && (!walk.classList.contains('is-split') || scene.classList.contains('is-on'));
+      var w = walkOf(v);
+      var on = v._seen && (!w.el.classList.contains('is-split') || scene.classList.contains('is-on'));
       if (on) {
         if (!v._loaded) { v._loaded = true; v.preload = 'auto'; v.src = v.getAttribute(phone ? 'data-src-mobile' : 'data-src'); }
         var p = v.play();
@@ -459,25 +906,27 @@
       } else if (v._loaded) { v.pause(); }
     }
 
-    /* ── Desktop: move media into the fixed stage; below that, back inline ── */
+    /* ── Desktop: move media into each walk's stage; below that, back inline ── */
     function layout() {
       var split = wide.matches && hasIO;
-      walk.classList.toggle('is-split', split);
-      scenes.forEach(function (s, i) {
-        if (split) stage.appendChild(s);
-        else chapters[i].insertBefore(s, chapters[i].firstChild);
+      walks.forEach(function (w) {
+        w.el.classList.toggle('is-split', split);
+        if (split) w.stage.style.gridRow = '1 / span ' + w.chapters.length;
+        w.scenes.forEach(function (s, i) {
+          if (split) w.stage.appendChild(s);
+          else w.chapters[i].insertBefore(s, w.chapters[i].firstChild);
+        });
+        setActive(w, w.active);
       });
-      setActive(active);
     }
 
-    /* The chapter crossing the middle of the screen chooses the scene */
-    function setActive(n) {
-      active = n;
+    /* The chapter crossing the middle of the screen chooses the scene in its own walk */
+    function setActive(w, n) {
+      w.active = n;
       var show = n;
-      /* no logos yet and labels off: show the next photo instead of an empty wall */
-      if (n === 4 && document.body.getAttribute('data-guides') === 'off' &&
-          document.querySelector('.cx-scene--logos.is-empty')) show = 5;
-      scenes.forEach(function (s) { s.classList.toggle('is-on', +s.getAttribute('data-scene') === show); });
+      if (n === 5 && document.body.getAttribute('data-guides') === 'off' &&
+          document.querySelector('.cx-scene--logos.is-empty')) show = 6;
+      w.scenes.forEach(function (s) { s.classList.toggle('is-on', +s.getAttribute('data-scene') === show); });
       videos.forEach(sync);
     }
 
@@ -486,9 +935,11 @@
 
     if (hasIO) {
       var midIO = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) setActive(+e.target.getAttribute('data-ch')); });
+        entries.forEach(function (e) {
+          if (e.isIntersecting) setActive(walkOf(e.target), +e.target.getAttribute('data-ch'));
+        });
       }, { rootMargin: '-50% 0px -50% 0px' });
-      chapters.forEach(function (c) { midIO.observe(c); });
+      walks.forEach(function (w) { w.chapters.forEach(function (c) { midIO.observe(c); }); });
 
       var vIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { e.target._seen = e.isIntersecting; sync(e.target); });
@@ -520,7 +971,6 @@
             if (!part) return;
             if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
             var prev = frag.childNodes.length ? frag.lastChild : c.previousSibling;
-            /* keep punctuation attached to the word before it */
             if (/^[.,;:!?]+$/.test(part) && prev && prev.nodeType === 1) { prev.appendChild(document.createTextNode(part)); return; }
             var s = document.createElement('span');
             s.className = 'cx-w'; s.style.setProperty('--i', i++); s.textContent = part;
@@ -539,7 +989,7 @@
     /* ── One-time reveals and counters ── */
     function count(el) {
       var end = +el.getAttribute('data-target'), t0 = null;
-      el.style.minWidth = el.offsetWidth + 'px';   /* stops the words beside it shifting */
+      el.style.minWidth = el.offsetWidth + 'px';
       el.textContent = '0';
       function tick(t) {
         if (t0 === null) t0 = t;
@@ -563,6 +1013,137 @@
       }, { rootMargin: '0px 0px -8% 0px' });
       var start = function () { items.forEach(function (el) { inIO.observe(el); }); };
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+    }
+
+    /* ── Smooth Scroll & Readability Section Alignment ── */
+    if (!reduce) {
+      var currentY = window.scrollY;
+      var targetY = window.scrollY;
+      var rafId = null;
+      var snapTimer = null;
+      var pendingSnap = false;
+      var isProgrammatic = false;
+
+      function maxScroll() {
+        return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      }
+
+      function cancelSmooth() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        clearTimeout(snapTimer);
+        pendingSnap = false;
+        currentY = targetY = window.scrollY;
+      }
+
+      function scrollToTarget(y) {
+        targetY = Math.max(0, Math.min(maxScroll(), y));
+        if (!rafId) rafId = requestAnimationFrame(stepScroll);
+      }
+
+      function tryAlignSection() {
+        if (!wide.matches) return;
+        var vh = window.innerHeight;
+        var chapters = all('.cx-ch');
+        var snapTo = null;
+
+        /* Align 100vh gallery walk chapters cleanly so two chapters never split the screen */
+        for (var i = 0; i < chapters.length; i++) {
+          var rect = chapters[i].getBoundingClientRect();
+          if (Math.abs(rect.top) > 4 && Math.abs(rect.top) < vh * 0.45) {
+            snapTo = window.scrollY + rect.top;
+            break;
+          }
+        }
+
+        /* Align top edge of Project Experience and ULT when landing right across their header */
+        if (snapTo === null) {
+          var sections = all('#projectExperience, #ult');
+          for (var j = 0; j < sections.length; j++) {
+            var sRect = sections[j].getBoundingClientRect();
+            if (Math.abs(sRect.top) > 4 && Math.abs(sRect.top) < vh * 0.24) {
+              snapTo = window.scrollY + sRect.top;
+              break;
+            }
+          }
+        }
+
+        if (snapTo !== null) {
+          pendingSnap = false;
+          scrollToTarget(snapTo);
+        }
+      }
+
+      function stepScroll() {
+        var diff = targetY - currentY;
+        if (Math.abs(diff) < 0.6) {
+          currentY = targetY;
+          isProgrammatic = true;
+          window.scrollTo(0, Math.round(currentY));
+          isProgrammatic = false;
+          rafId = null;
+          if (pendingSnap) {
+            pendingSnap = false;
+            snapTimer = setTimeout(tryAlignSection, 130);
+          }
+          return;
+        }
+        currentY += diff * 0.14;
+        isProgrammatic = true;
+        window.scrollTo(0, currentY);
+        isProgrammatic = false;
+        rafId = requestAnimationFrame(stepScroll);
+      }
+
+      /* Smooth wheel scrolling on desktop */
+      window.addEventListener('wheel', function (e) {
+        if (!wide.matches || e.ctrlKey) return;
+        e.preventDefault();
+        var delta = e.deltaY;
+        if (e.deltaMode === 1) delta *= 36;
+        else if (e.deltaMode === 2) delta *= window.innerHeight;
+
+        if (!rafId) currentY = targetY = window.scrollY;
+        clearTimeout(snapTimer);
+        pendingSnap = true;
+        scrollToTarget(targetY + delta);
+      }, { passive: false });
+
+      /* Sync immediately if user drags scrollbar, uses keyboard, or touches screen */
+      window.addEventListener('scroll', function () {
+        if (!isProgrammatic && !rafId) {
+          currentY = targetY = window.scrollY;
+        }
+      }, { passive: true });
+      window.addEventListener('mousedown', function (e) {
+        if (e.clientX >= document.documentElement.clientWidth) cancelSmooth();
+      }, { passive: true });
+      window.addEventListener('touchstart', cancelSmooth, { passive: true });
+      window.addEventListener('keydown', function (e) {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].indexOf(e.key) > -1) {
+          cancelSmooth();
+        }
+      }, { passive: true });
+
+      /* Smooth scroll for in-page anchor links like #ult */
+      all('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var id = link.getAttribute('href').slice(1);
+          var dest = id ? document.getElementById(id) : null;
+          if (!dest) return;
+          e.preventDefault();
+          cancelSmooth();
+          var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cx-nav-h'), 10) || 68;
+          var destY = dest.getBoundingClientRect().top + window.scrollY - (dest.id === 'ult' ? 0 : navH);
+          if (wide.matches) {
+            scrollToTarget(destY);
+          } else {
+            window.scrollTo({ top: destY, behavior: 'smooth' });
+          }
+        });
+      });
     }
   })();
   </script>
